@@ -1,2 +1,109 @@
-# Contratos Inteligentes
+# Contratos Inteligentes – five academic smart contracts
 
+Five independent Ethereum smart contracts written in Solidity, built and tested locally with Hardhat 3.
+
+| Contract | What it does |
+|---|---|
+| **CadenaDeFrio** (Cold Chain) | Records the temperature of a batch in transport; a reading outside 2–8 °C puts it in quarantine, and a quarantined batch can never be dispatched or delivered. |
+| **Miel** (Honey) | Laboratories submit moisture, HMF and δ13C results; the contract approves or rejects the batch with the thresholds 20 %, 40 mg/kg and −24.5 ‰, and certifies only approved batches. |
+| **Votacion** (Voting) | Only members of an authorized group (proved with a Merkle proof, no personal data on-chain) can vote, once per process, within a voting period. |
+| **AgroPay** | Escrow for a purchase: the buyer's deposit reaches the producer only after an authorized oracle approves the batch and the buyer confirms; rejected → refund. |
+| **GovTrust** | Escrow of a public-contract guarantee: each milestone is paid only after supervisor approval, once, and never beyond the available balance. |
+
+> **Academic project.** Not audited. Do not deploy to a public network or use real funds.
+> Votacion does not provide vote secrecy. See [docs/SECURITY.md](docs/SECURITY.md).
+
+## Status
+
+| Check | Result (2026-12-09) |
+|---|---|
+| Compilation | 5 contracts + 2 test mocks, solc 0.8.28, 0 warnings |
+| Tests | **213 passing, 0 failing** |
+| Coverage | 100 % lines and statements |
+| Local deployment + demo | all valid flows succeed, all 13 forbidden operations rejected |
+
+Details: [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md) · raw outputs in [`reports/`](reports).
+
+## Quick start
+
+Requirements: Node.js ≥ 22.10 and npm.
+
+```bash
+npm install          # install dependencies
+npm run compile      # compile the contracts
+npm test             # run the 213 tests
+npm run coverage     # coverage report
+```
+
+Deploy and try everything on a local blockchain:
+
+```bash
+npm run node         # terminal 1: local node at http://127.0.0.1:8545 (chainId 31337)
+npm run deploy:local # terminal 2: deploy the five contracts
+npm run demo:local   # terminal 2: run a scenario per contract (valid + forbidden operations)
+```
+
+On Windows PowerShell, if scripts are blocked, use `npm.cmd` / `npx.cmd`.
+
+Test a single contract:
+
+```bash
+npx hardhat test mocha test/CadenaDeFrio.test.js
+npx hardhat test mocha test/Miel.test.js
+npx hardhat test mocha test/Votacion.test.js
+npx hardhat test mocha test/AgroPay.test.js
+npx hardhat test mocha test/GovTrust.test.js
+```
+
+## Project structure
+
+```
+contracts/             CadenaDeFrio.sol, Miel.sol, Votacion.sol, AgroPay.sol, GovTrust.sol
+contracts/mocks/       attacker contracts used only by the reentrancy tests
+test/                  one Mocha + Chai suite per contract
+scripts/deploy.js      deployment to a local chain (refuses any other chain)
+scripts/demo.js        end-to-end demonstration on the local node
+docs/                  documentation (below)
+reports/               raw outputs of compile, tests, coverage, gas and npm audit
+hardhat.config.js      Hardhat 3 configuration (local networks only)
+```
+
+## Documentation
+
+| Document | Content |
+|---|---|
+| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Stack, structure, shared design decisions, roles, state diagrams, relation to the reference project |
+| [BUSINESS_RULES.md](docs/BUSINESS_RULES.md) | Every rule of the exercise, where it is enforced, and the decisions taken where the exercise was silent |
+| [FUNCTIONALITY.md](docs/FUNCTIONALITY.md) | Each contract in simple language: problem, actors, data, rules, functions, violations, off-chain data |
+| [SECURITY.md](docs/SECURITY.md) | Security measures, privacy, trust assumptions, limitations, what was and was not verified |
+| [TESTING_GUIDE.md](docs/TESTING_GUIDE.md) | How to run, read and extend the tests; local node walkthrough |
+| [TEST_RESULTS.md](docs/TEST_RESULTS.md) | Test results report with coverage, mutation checks, deployment and demo results |
+
+## Units
+
+Decimals are stored as integers multiplied by 100:
+
+| Value | Stored as |
+|---|---|
+| 4.37 °C | `437` |
+| 18.75 % moisture | `1875` |
+| 32.4 mg/kg HMF | `3240` |
+| −25.10 ‰ δ13C | `-2510` |
+| pH 6.35 | `635` |
+
+Money is in wei (1 ETH = 10¹⁸ wei). Off-chain documents are referenced by a `bytes32` hash.
+
+## Technology
+
+Solidity 0.8.28 · Hardhat 3.25 · OpenZeppelin Contracts 5.6.1 (`AccessControl`, `ReentrancyGuard`,
+`MerkleProof`) · ethers 6 · Mocha + Chai · @openzeppelin/merkle-tree (tests / tooling only).
+
+## Reference project
+
+A classmate's project (`Trabajos_BlockChain.zip`) was consulted read-only to identify tools. No code was
+copied and its files were not modified; this is an independent implementation (see
+[ARCHITECTURE.md §7](docs/ARCHITECTURE.md#7-relationship-with-the-reference-project)).
+
+## License
+
+MIT (SPDX headers in each contract).
