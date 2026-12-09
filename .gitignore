@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Hardhat build output and caches
+artifacts/
+cache/
+types/
+coverage/
+coverage.json
+ignition/deployments/chain-31337/
+
+# Environment and secrets (never commit keys or seed phrases)
+.env
+.env.*
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+npm-debug.log*
+*.log
+
+# Local deployment addresses (regenerated on every local node run)
+deployments/

@@ -1,0 +1,32 @@
+# Command: npm audit (all) and npm audit --omit=dev   (2026-12-09T20:26:54Z)
+## npm audit --omit=dev (runtime dependencies used by the contracts)
+found 0 vulnerabilities
+
+## npm audit (including dev tooling)
+glob  <=14.0.5
+Severity: moderate
+No fix available
+node_modules/glob
+node_modules/typechain/node_modules/glob
+minimatch  7.0.0 - 11.0.7
+Severity: moderate
+minimatch has potential denial of service via globparts amplification - https://github.com/advisories/GHSA-g3hv-75wg-m249
+minimatch: minimatch.escape() output matches more or less than the literal input - https://github.com/advisories/GHSA-c859-jr93-m5j4
+No fix available
+node_modules/minimatch
+uuid  <11.1.1
+Severity: moderate
+uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided - https://github.com/advisories/GHSA-w5hq-g745-h8pq
+fix available via `npm audit fix --force`
+node_modules/uuid
+ws  8.0.0 - 8.22.2
+Severity: high
+ws: Memory exhaustion DoS via unbounded automatic pong responses - https://github.com/advisories/GHSA-37g9-w4hg-h9qr
+No fix available
+node_modules/ws
+zod  <4.6.6
+Severity: high
+No fix available
+node_modules/zod
+25 vulnerabilities (9 moderate, 16 high)
+a different dependency.

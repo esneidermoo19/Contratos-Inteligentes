@@ -1,0 +1,165 @@
+# Architecture
+
+## 1. Overview
+
+Five independent Solidity contracts, each solving one business case of the exercise. They do not
+call each other; each one can be deployed, tested and used on its own.
+
+| Contract | Business case | Holds ETH? | OpenZeppelin components |
+|---|---|---|---|
+| `CadenaDeFrio` | Temperature monitoring of a batch in transport | No | `AccessControl` |
+| `Miel` | Quality certification of honey batches | No | `AccessControl` |
+| `Votacion` | One-vote-per-identity voting for an authorized group | No | `AccessControl`, `MerkleProof` |
+| `AgroPay` | Escrow payment conditioned on an oracle assessment | Yes | `AccessControl`, `ReentrancyGuard` |
+| `GovTrust` | Guarantee escrow and milestone payments | Yes | `AccessControl`, `ReentrancyGuard` |
+
+## 2. Technology stack
+
+| Layer | Tool | Version | Why |
+|---|---|---|---|
+| Language | Solidity | 0.8.28 (pinned) | Built-in overflow checks, custom errors; compatible with OpenZeppelin 5 |
+| Framework | Hardhat | 3.25.0 | Compile, local simulated chain (EDR), local node, scripts, coverage, gas stats |
+| Library | OpenZeppelin Contracts | 5.6.1 | Audited, widely used implementations of roles, reentrancy guard and Merkle proofs |
+| Client | ethers.js | 6.17.0 | Contract interaction in tests and scripts |
+| Tests | Mocha + Chai (+ Hardhat chai matchers) | 12 / 5 | Requested by the exercise; revert, event and balance assertions |
+| Tooling | @openzeppelin/merkle-tree | 1.0.8 (dev only) | Builds the off-chain voter tree with exactly the leaf format the contract verifies |
+| Runtime | Node.js / npm | ≥ 22.10 (tested on 24.16) | Required by Hardhat 3 |
+
+Compiler settings: optimizer enabled (200 runs), EVM target `cancun`. Only local networks are
+configured (`default` in-process chain and `localhost` node, chainId 31337).
+
+## 3. Project structure
+
+```
+contracts/
+  CadenaDeFrio.sol  Miel.sol  Votacion.sol  AgroPay.sol  GovTrust.sol
+  mocks/                    TEST ONLY - malicious receivers used by the reentrancy tests
+    AgroPayAtacante.sol
+    GovTrustAtacante.sol
+test/                       one independent Mocha suite per contract
+scripts/
+  deploy.js                 deploys the five contracts to a local chain (refuses other chains)
+  demo.js                   end-to-end scenario on a running local node
+docs/                       this documentation
+reports/                    raw outputs of compile, tests, coverage, gas and npm audit
+hardhat.config.js  package.json  .gitignore  README.md
+```
+
+Adaptation compared with the structure proposed in the exercise: `contracts/mocks/`, `scripts/demo.js`,
+`docs/TEST_RESULTS.md` and `reports/` were added. Hardhat 3 normally deploys with Ignition modules; a
+plain `scripts/deploy.js` was kept because the exercise asked for it.
+
+## 4. Design decisions shared by all contracts
+
+| Decision | How it is applied | Reason |
+|---|---|---|
+| **Registry pattern** | One deployment manages many batches / processes / transactions / contracts, identified by sequential ids starting at 1 | No need to deploy a contract per case; id 0 always means "does not exist" |
+| **Role-based access control** | `AccessControl` roles for organizational actors (laboratory, cooperative, organizer, auditor, entity) | Standard, audited, roles can be granted / revoked and are observable through events |
+| **Per-record binding** | Actors that only matter for one record (transporter, hospital, contractor, supervisor, buyer, producer, the lab/oracle that submitted the data) are stored in the record and checked with `msg.sender ==` | A transporter of batch 1 cannot act on batch 2; an oracle cannot assess data it did not submit |
+| **Role still required** | Managers must hold the role *and* be the record's owner (`soloLaboratorioDelLote`, `soloOrganizadorDelProceso`, `soloEntidadDelContrato`, …) | Revoking a role immediately removes the power to manage existing records |
+| **Explicit state machines** | Each record has an `enum` state; every function checks the allowed source state | Prevents duplicate or out-of-order operations (pay twice, certify before assessment, vote when closed) |
+| **Final states** | Quarantine, rejection, certification, payment, refund and closing cannot be undone | Results cannot be arbitrarily modified afterwards |
+| **Custom errors** | e.g. `LoteEnCuarentena(loteId)`, `SaldoInsuficiente(id, requerido, disponible)` | Cheaper than strings and self-explanatory for clients and tests |
+| **Events for every state change** | e.g. `CuarentenaActivada`, `DictamenEmitido`, `VotoEmitido`, `PagoLiberado` | Off-chain systems and auditors can follow everything |
+| **Scaled integers** | Decimals multiplied by 100 (°C, %, mg/kg, ‰, pH) | The EVM has no decimals; avoids rounding errors |
+| **Off-chain documents as `bytes32`** | Sensor logs, lab reports, legal contracts, evidence, justifications are referenced by a hash | No personal or bulky data on-chain; anyone holding the document can verify it matches |
+| **Pull payments** | The beneficiary calls `liberarPago` / `reembolsarComprador` | The contract never pushes funds to arbitrary addresses on someone else's call |
+| **Checks-Effects-Interactions + `nonReentrant`** | State is updated and events emitted *before* the ETH transfer; functions moving ETH are `nonReentrant` | Two independent protections against reentrancy |
+| **No `receive` / `fallback`** | Plain ETH sent to AgroPay / GovTrust reverts | Every wei in custody is attributed to a transaction / contract |
+| **Custody accounting** | `totalEnCustodia` and per-record balances | Lets anyone check that recorded balances equal the real ETH balance |
+
+## 5. Roles per contract
+
+| Contract | Global roles (AccessControl) | Per-record actors |
+|---|---|---|
+| CadenaDeFrio | `DEFAULT_ADMIN_ROLE`, `LABORATORIO_ROLE` (deployer has both) | laboratory that registered the batch, transporter, destination hospital |
+| Miel | `DEFAULT_ADMIN_ROLE`, `COOPERATIVA_ROLE` (deployer), `LABORATORIO_ROLE` (administered by the cooperative role) | cooperative that registered, laboratory that submitted results |
+| Votacion | `DEFAULT_ADMIN_ROLE`, `ORGANIZADOR_ROLE` (deployer) | organizer that created the process; voters proven by Merkle proof |
+| AgroPay | `DEFAULT_ADMIN_ROLE`, `AUDITOR_ROLE` (deployer), `EVALUADOR_ROLE` (administered by the auditor role) | producer of the batch, buyer, oracle that submitted the data |
+| GovTrust | `DEFAULT_ADMIN_ROLE`, `ENTIDAD_ROLE` (deployer) | entity that created the contract, contractor, supervisor |
+
+Observers, buyers (Miel) and voters need no role: queries are public and voting is authorized by proof.
+
+## 6. State machines
+
+### CadenaDeFrio – batch
+```mermaid
+stateDiagram-v2
+  [*] --> Registrado: registrarLote
+  Registrado --> EnTransito: iniciarTransporte
+  Registrado --> Cuarentena: activarCuarentena
+  EnTransito --> Cuarentena: reading outside 2-8 °C / activarCuarentena
+  EnTransito --> Recibido: registrarRecepcion
+  Cuarentena --> [*]
+  Recibido --> [*]
+```
+
+### Miel – batch
+```mermaid
+stateDiagram-v2
+  [*] --> Registrado: registrarLote
+  Registrado --> ResultadosEnviados: enviarResultados
+  ResultadosEnviados --> Aprobado: emitirDictamen (3 parameters OK)
+  ResultadosEnviados --> Rechazado: emitirDictamen (any parameter fails)
+  Aprobado --> Certificado: certificarLote
+  Rechazado --> [*]
+  Certificado --> [*]
+```
+
+### Votacion – process
+```mermaid
+stateDiagram-v2
+  [*] --> Creado: crearProceso
+  Creado --> Creado: autorizarVotantes (replace root)
+  Creado --> Abierto: abrirVotacion (before fin)
+  Abierto --> Abierto: emitirVoto (inicio <= now <= fin)
+  Abierto --> Cerrado: cerrarVotacion (now > fin)
+  Cerrado --> [*]
+```
+
+### AgroPay – transaction
+```mermaid
+stateDiagram-v2
+  [*] --> Creada: crearTransaccion
+  Creada --> ResultadosRecibidos: enviarResultados (oracle)
+  ResultadosRecibidos --> Aprobada: emitirDictamen(true)
+  ResultadosRecibidos --> Rechazada: emitirDictamen(false)
+  Aprobada --> Confirmada: aprobarTransaccion (buyer)
+  Confirmada --> Pagada: liberarPago (needs full deposit)
+  Rechazada --> Reembolsada: reembolsarComprador (needs deposit)
+  Pagada --> [*]
+  Reembolsada --> [*]
+```
+The deposit (`depositarFondos`) is independent of the state and may happen at any point before
+`Pagada` / `Rechazada` / `Reembolsada`.
+
+### GovTrust – milestone
+```mermaid
+stateDiagram-v2
+  [*] --> Pendiente: registrarHito
+  Pendiente --> Reportado: reportarAvance
+  Reportado --> Aprobado: aprobarHito
+  Reportado --> Rechazado: rechazarHito
+  Rechazado --> Reportado: reportarAvance (new evidence)
+  Aprobado --> Pagado: liberarPago (balance >= amount)
+  Pagado --> [*]
+```
+
+## 7. Relationship with the reference project
+
+The classmate's project (`Trabajos_BlockChain.zip`) was only read, never extracted, copied or
+modified. It was used to identify tools (Solidity ^0.8.20, Remix, ethers v6, a Hardhat node) and
+ideas common to the field (custom errors, `bytes32` document hashes, scaled values).
+
+This implementation is independent:
+
+| Aspect | Reference | This project |
+|---|---|---|
+| Contracts | 3 (no Votacion, no AgroPay) | 5 |
+| Workflow | Remix + Hardhat node only | Hardhat 3 compile/test/deploy from the terminal |
+| Actors | One fixed address per role (`immutable`) | Registries with roles and per-record actors |
+| Access control | Hand-written modifiers | OpenZeppelin `AccessControl` |
+| Reentrancy | Hand-written lock | OpenZeppelin `ReentrancyGuard` + CEI, verified with attacker contracts |
+| Scale | Tenths (x10) | Hundredths (x100) |
+| GovTrust payment | Paid inside the approval | Separate approval and pull-payment release, per-contract balance, approval history |
+| Tests | None | 213 automated tests, 100 % coverage, mutation checks |

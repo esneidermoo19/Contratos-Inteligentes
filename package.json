@@ -1,0 +1,32 @@
+{
+  "name": "contratos-inteligentes",
+  "version": "1.0.0",
+  "description": "Five academic smart contracts (CadenaDeFrio, Miel, Votacion, AgroPay, GovTrust) built and tested with Hardhat 3.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.10.0"
+  },
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test mocha",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:inprocess": "hardhat run scripts/deploy.js",
+    "demo:local": "hardhat run scripts/demo.js --network localhost",
+    "coverage": "hardhat test mocha --coverage",
+    "gas": "hardhat test mocha --gas-stats"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^4.0.0",
+    "@openzeppelin/merkle-tree": "^1.0.8",
+    "chai": "^5.3.3",
+    "ethers": "^6.17.0",
+    "hardhat": "^3.25.0",
+    "mocha": "^12.0.3"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1"
+  }
+}

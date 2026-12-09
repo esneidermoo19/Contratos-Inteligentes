@@ -1,0 +1,278 @@
+# Command: npx hardhat test mocha   (2026-12-09T20:26:17Z)
+# Node v24.16.0, Hardhat 3.25.0, solc 0.8.28
+No contracts to compile
+
+Running Mocha tests
+
+
+  AgroPay
+    ✔ escrow invariant: totalEnCustodia always equals the contract balance (76ms)
+    Deployment
+      ✔ deployer is admin and auditor; auditor administers evaluators
+      ✔ rejects plain ETH transfers (no receive/fallback)
+    autorizarEvaluador / revocarEvaluador
+      ✔ the auditor authorizes and revokes evaluators
+      ✔ only the auditor can authorize; zero, duplicate and unknown addresses are rejected
+    registrarLote / crearTransaccion
+      ✔ a producer registers a batch and a buyer creates a transaction
+      ✔ validates batch code (empty / duplicate)
+      ✔ rejects unknown batch, zero price and producer buying its own batch
+      ✔ a batch can only be part of one transaction
+    depositarFondos
+      ✔ the buyer deposits exactly the price into escrow
+      ✔ rejects a wrong amount (less, more, zero)
+      ✔ rejects a duplicate deposit
+      ✔ only the buyer can deposit
+      ✔ cannot deposit into a rejected transaction
+      ✔ cannot deposit again after the transaction was paid or refunded (funds would be locked)
+      ✔ rejects unknown transactions
+    enviarResultados / emitirDictamen
+      ✔ an authorized oracle submits temperature and acidity data
+      ✔ accepts negative temperatures and the pH scale limits (0 and 14.00); rejects pH > 14
+      ✔ non-evaluators cannot submit data
+      ✔ data can only be submitted once
+      ✔ approved assessment moves the transaction to Aprobada
+      ✔ rejected assessment moves the transaction to Rechazada
+      ✔ the assessment needs data first, and is final
+      ✔ only the oracle that submitted the data can assess (and only while authorized)
+    aprobarTransaccion
+      ✔ the buyer approves the transaction after an approved assessment
+      ✔ cannot approve without an assessment
+      ✔ cannot approve a rejected transaction
+      ✔ only the buyer can approve, and only once
+    liberarPago
+      ✔ approved assessment: the producer receives exactly the price
+      ✔ rejected assessment: payment can never be released
+      ✔ payment attempt without an assessment is rejected
+      ✔ payment attempt with approved assessment but without buyer approval is rejected
+      ✔ insufficient balance: confirmed but never funded
+      ✔ duplicate payment attempt is rejected
+      ✔ only the producer can release (no unauthorized transfers)
+      ✔ funds of one transaction cannot pay another
+    reembolsarComprador
+      ✔ a rejected transaction refunds the buyer
+      ✔ cannot refund twice, nor refund an approved transaction
+      ✔ cannot refund when nothing was deposited
+      ✔ only the buyer can request the refund
+    Payment history
+      ✔ records deposit and payment for a paid transaction
+      ✔ records deposit and refund for a rejected transaction; global paginated view
+      ✔ unknown transaction: state Inexistente, detail queries revert
+    Reentrancy and failed transfers
+      ✔ a producer contract re-entering liberarPago cannot be paid twice
+      ✔ a receiver that rejects ETH makes the release revert without losing funds
+      ✔ a buyer contract re-entering reembolsarComprador cannot be refunded twice
+
+  CadenaDeFrio
+    ✔ full valid lifecycle: register -> authorize -> start -> readings -> receive
+    Deployment
+      ✔ grants admin and laboratory roles to the deployer
+      ✔ exposes the permitted range in °C x 100
+    registrarLote
+      ✔ registers a batch with its destination hospital
+      ✔ assigns sequential ids
+      ✔ rejects accounts without LABORATORIO_ROLE
+      ✔ rejects an empty code
+      ✔ rejects a zero hospital or the laboratory itself as hospital
+      ✔ rejects a duplicate batch code
+    autorizarTransportista
+      ✔ authorizes the transporter of a batch
+      ✔ allows replacing the transporter before transport starts
+      ✔ cannot change the transporter once transport has started
+      ✔ only the laboratory that owns the batch can authorize
+      ✔ rejects zero, laboratory or hospital addresses as transporter
+      ✔ rejects a nonexistent batch
+    iniciarTransporte
+      ✔ the authorized transporter starts the transport
+      ✔ fails when no transporter has been authorized
+      ✔ rejects any account other than the authorized transporter
+      ✔ cannot be started twice
+      ✔ rejects a nonexistent batch
+    registrarTemperatura
+      ✔ 2.00 °C (lower boundary) is accepted and the batch stays in transit
+      ✔ 8.00 °C (upper boundary) is accepted and the batch stays in transit
+      ✔ a normal value (4.37 °C) is accepted
+      ✔ 9.00 °C puts the batch in quarantine (reading is still recorded)
+      ✔ 1.00 °C puts the batch in quarantine
+      ✔ 8.01 °C (just above the limit) puts the batch in quarantine
+      ✔ 1.99 °C (just below the limit) puts the batch in quarantine
+      ✔ negative temperatures (-1.50 °C) put the batch in quarantine
+      ✔ quarantine happens after several valid readings
+      ✔ rejects readings from accounts that are not the batch transporter
+      ✔ rejects readings before the transport starts
+      ✔ rejects readings once the batch is quarantined
+      ✔ rejects readings once the batch has been received
+      ✔ rejects readings for a nonexistent batch
+    activarCuarentena
+      ✔ the laboratory can quarantine a registered batch, which can then not be dispatched
+      ✔ the laboratory can quarantine a batch in transit
+      ✔ cannot quarantine twice (duplicate operation)
+      ✔ cannot quarantine a batch that was already received
+      ✔ only the owning laboratory can activate quarantine
+    registrarRecepcion
+      ✔ the destination hospital receives a valid batch
+      ✔ rejects delivery of a batch quarantined by temperature
+      ✔ rejects delivery of a batch quarantined manually
+      ✔ only the destination hospital can register reception
+      ✔ cannot receive a batch that is not in transit
+      ✔ cannot receive the same batch twice
+    Queries and history
+      ✔ returns the full reading history in chronological order
+      ✔ an empty history is returned for a batch with no readings
+      ✔ consultarEstado returns NoRegistrado for unknown ids; detail queries revert
+      ✔ temperaturaPermitida applies the inclusive range
+    Roles and batch isolation
+      ✔ a second laboratory manages only its own batches
+      ✔ a laboratory whose role is revoked can no longer manage its batches
+      ✔ only the admin can grant the laboratory role
+      ✔ quarantining one batch does not affect another
+
+  GovTrust
+    Deployment
+      ✔ deployer is admin and purchasing entity
+      ✔ rejects plain ETH transfers
+    crearContrato
+      ✔ creates a contract registering contractor and supervisor
+      ✔ only purchasing entities can create contracts
+      ✔ rejects zero addresses and roles that are not three distinct accounts
+    registrarGarantia
+      ✔ the entity deposits the guarantee; balance can be topped up
+      ✔ rejects a zero deposit
+      ✔ only the entity of the contract can deposit
+      ✔ rejects unknown contracts
+    registrarHito
+      ✔ the entity registers milestones with sequential ids
+      ✔ validates description and amount
+      ✔ only the entity of the contract can register milestones
+      ✔ an entity whose role was revoked cannot manage its contract
+    reportarAvance
+      ✔ the contractor reports progress
+      ✔ only the contractor can report
+      ✔ cannot report twice while under review, nor after approval
+      ✔ rejects unknown milestones
+    aprobarHito / rechazarHito
+      ✔ the supervisor approves a reported milestone
+      ✔ the supervisor rejects a milestone; the contractor can report it again and get it approved
+      ✔ cannot review a milestone that was not reported
+      ✔ an approval is final: cannot be approved twice or rejected afterwards
+      ✔ only the contract's supervisor can review
+      ✔ the supervisor of one contract cannot review another contract
+    liberarPago
+      ✔ an approved milestone is paid to the contractor
+      ✔ payment without supervisor authorization is rejected (pending, reported, rejected)
+      ✔ the same milestone cannot be paid twice
+      ✔ insufficient balance: payment exceeding the guarantee is rejected
+      ✔ payment equal to the exact balance is allowed (boundary)
+      ✔ funds of one contract cannot pay another contract's milestone
+      ✔ only the contractor can release payments (no unauthorized transfers)
+    Balance and approval history
+      ✔ consultarSaldo and montoPendiente track the contract's funds
+      ✔ records every approval and rejection in chronological order
+      ✔ unknown contract / milestone queries revert
+      ✔ full lifecycle pays all milestones and the custody invariant holds
+    Reentrancy and failed transfers
+      ✔ re-entering liberarPago for the same milestone does not pay it twice
+      ✔ re-entering liberarPago for another milestone is also blocked
+      ✔ a contractor rejecting ETH leaves state and funds intact; it can be paid later exactly once
+
+  Miel
+    ✔ batches are independent: one certified, one rejected, certificates numbered sequentially
+    Deployment
+      ✔ grants admin and cooperative roles to the deployer; cooperative administers labs
+      ✔ exposes thresholds as scaled integers (x100)
+    autorizarLaboratorio / revocarLaboratorio
+      ✔ the cooperative authorizes a laboratory
+      ✔ rejects authorization by non-cooperative accounts
+      ✔ rejects zero address and duplicate authorization
+      ✔ revokes a laboratory, which then cannot submit results
+      ✔ rejects revoking an account that is not a laboratory
+      ✔ a laboratory cannot authorize other laboratories
+    registrarLote
+      ✔ registers a batch and records it in the history
+      ✔ rejects non-cooperative accounts (including laboratories and buyers)
+      ✔ rejects an empty code and a duplicate code
+    enviarResultados
+      ✔ an authorized laboratory submits results; values are stored scaled
+      ✔ rejects accounts without LABORATORIO_ROLE
+      ✔ results can be submitted only once (by any lab)
+      ✔ rejects a nonexistent batch
+      ✔ rejects physically impossible moisture (> 100 %)
+    evaluarParametros (pure)
+      ✔ all parameters within limits -> approved
+      ✔ exact boundaries are inclusive (20.00 %, 40.00 mg/kg, -24.50 ‰)
+      ✔ each parameter fails individually just past its limit
+    emitirDictamen
+      ✔ all three parameters within limits -> Aprobado
+      ✔ exact boundary values -> Aprobado
+      ✔ moisture above 20 % (20.01 %) -> Rechazado
+      ✔ HMF above 40 mg/kg (40.01) -> Rechazado
+      ✔ carbon isotope delta above -24.5 ‰ (-24.49) -> Rechazado
+      ✔ carbon isotope delta well above the limit (-20.00 ‰) -> Rechazado
+      ✔ all three parameters failing -> Rechazado
+      ✔ cannot be issued before results are submitted
+      ✔ only the laboratory that submitted the results can issue it
+      ✔ a lab revoked after submitting results can no longer issue the assessment
+      ✔ the assessment is final: it cannot be issued twice
+      ✔ a rejected batch cannot be re-tested
+    certificarLote / obtenerCertificado
+      ✔ certifies an approved batch and returns the certificate
+      ✔ the certificate fingerprint matches the certified data
+      ✔ attempting to certify a rejected batch reverts
+      ✔ cannot certify before the assessment
+      ✔ cannot certify twice
+      ✔ only the laboratory of the batch can certify
+      ✔ obtenerCertificado reverts for an approved but not yet certified batch
+    Buyer queries and history
+      ✔ a buyer (no role) can read status, results, assessment, certificate and history
+      ✔ history records every transition with its actor
+      ✔ history of a rejected batch ends in Rechazado
+      ✔ unknown batches: status NoRegistrado, detail queries revert
+
+  Votacion
+    Deployment
+      ✔ grants admin and organizer roles to the deployer
+    crearProceso
+      ✔ creates a process with options, voter root and period
+      ✔ rejects accounts without ORGANIZADOR_ROLE
+      ✔ validates title, options, root and period
+      ✔ accepts exactly 20 options (upper bound)
+    autorizarVotantes
+      ✔ replaces the voter group before opening; old members lose eligibility
+      ✔ the voter group is frozen once the process is open
+      ✔ only the organizer of the process can change it; zero root rejected
+    abrirVotacion
+      ✔ the organizer opens the process
+      ✔ cannot be opened twice, by others, or after the period ended
+      ✔ rejects unknown processes
+    emitirVoto
+      ✔ an authorized voter casts a vote
+      ✔ an unauthorized voter (not in the group) is rejected
+      ✔ a stolen proof cannot be used by another account
+      ✔ a second vote from the same identity is rejected (same or different option)
+      ✔ rejects a nonexistent option
+      ✔ rejects votes while the process is not open
+      ✔ rejects votes before the period starts even if open
+      ✔ accepts a vote at exactly `inicio` and at exactly `fin`
+      ✔ rejects votes after the period ends (fin + 1)
+      ✔ rejects votes in a closed process
+      ✔ the same identity can vote once in each different process
+    cerrarVotacion
+      ✔ cannot close before or at `fin`; can close after it
+      ✔ only the organizer of the process can close it
+      ✔ an organizer whose role was revoked can no longer manage the process
+      ✔ cannot close twice or close a process that was never opened
+    obtenerResultados
+      ✔ results are not available before closing
+      ✔ an observer reads correct counts and the winning option after closing
+      ✔ reports a tie
+      ✔ a process with no votes reports zero counts and a tie
+    Eligibility helpers
+      ✔ esVotanteElegible verifies membership without voting
+      ✔ on-chain leaf format matches the OpenZeppelin JS library
+      ✔ only the Merkle root (no voter list or personal data) is stored on-chain
+      ✔ unknown process: state NoExiste, queries revert
+
+
+  213 passing (1s)
+
+
