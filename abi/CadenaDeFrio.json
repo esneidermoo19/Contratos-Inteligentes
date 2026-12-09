@@ -1,0 +1,848 @@
+[
+  {
+    "inputs": [],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+  },
+  {
+    "inputs": [],
+    "name": "AccessControlBadConfirmation",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "neededRole",
+        "type": "bytes32"
+      }
+    ],
+    "name": "AccessControlUnauthorizedAccount",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "codigo",
+        "type": "string"
+      }
+    ],
+    "name": "CodigoDuplicado",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "CodigoInvalido",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "DireccionInvalida",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "enum CadenaDeFrio.EstadoLote",
+        "name": "actual",
+        "type": "uint8"
+      }
+    ],
+    "name": "EstadoInvalido",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "name": "LoteEnCuarentena",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "name": "LoteInexistente",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "cuenta",
+        "type": "address"
+      }
+    ],
+    "name": "NoEsHospitalDelLote",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "cuenta",
+        "type": "address"
+      }
+    ],
+    "name": "NoEsLaboratorioDelLote",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "cuenta",
+        "type": "address"
+      }
+    ],
+    "name": "NoEsTransportistaDelLote",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "name": "TransportistaNoAutorizado",
+    "type": "error"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "enum CadenaDeFrio.CausaCuarentena",
+        "name": "causa",
+        "type": "uint8"
+      },
+      {
+        "indexed": false,
+        "internalType": "int16",
+        "name": "temperatura",
+        "type": "int16"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "motivo",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint64",
+        "name": "fecha",
+        "type": "uint64"
+      }
+    ],
+    "name": "CuarentenaActivada",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "codigo",
+        "type": "string"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "laboratorio",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "hospital",
+        "type": "address"
+      }
+    ],
+    "name": "LoteRegistrado",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "hospital",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint64",
+        "name": "fecha",
+        "type": "uint64"
+      }
+    ],
+    "name": "RecepcionRegistrada",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "previousAdminRole",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "newAdminRole",
+        "type": "bytes32"
+      }
+    ],
+    "name": "RoleAdminChanged",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "sender",
+        "type": "address"
+      }
+    ],
+    "name": "RoleGranted",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "sender",
+        "type": "address"
+      }
+    ],
+    "name": "RoleRevoked",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "int16",
+        "name": "temperatura",
+        "type": "int16"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "registradaPor",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "referenciaDatos",
+        "type": "bytes32"
+      }
+    ],
+    "name": "TemperaturaRegistrada",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "transportista",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint64",
+        "name": "fecha",
+        "type": "uint64"
+      }
+    ],
+    "name": "TransporteIniciado",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "transportista",
+        "type": "address"
+      }
+    ],
+    "name": "TransportistaAutorizado",
+    "type": "event"
+  },
+  {
+    "inputs": [],
+    "name": "DEFAULT_ADMIN_ROLE",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "LABORATORIO_ROLE",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "TEMPERATURA_MAXIMA",
+    "outputs": [
+      {
+        "internalType": "int16",
+        "name": "",
+        "type": "int16"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "TEMPERATURA_MINIMA",
+    "outputs": [
+      {
+        "internalType": "int16",
+        "name": "",
+        "type": "int16"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "motivo",
+        "type": "bytes32"
+      }
+    ],
+    "name": "activarCuarentena",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "transportista",
+        "type": "address"
+      }
+    ],
+    "name": "autorizarTransportista",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "name": "consultarEstado",
+    "outputs": [
+      {
+        "internalType": "enum CadenaDeFrio.EstadoLote",
+        "name": "",
+        "type": "uint8"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      }
+    ],
+    "name": "getRoleAdmin",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      }
+    ],
+    "name": "grantRole",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      }
+    ],
+    "name": "hasRole",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "name": "iniciarTransporte",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "name": "obtenerHistorialLecturas",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "int16",
+            "name": "temperatura",
+            "type": "int16"
+          },
+          {
+            "internalType": "uint64",
+            "name": "fecha",
+            "type": "uint64"
+          },
+          {
+            "internalType": "address",
+            "name": "registradaPor",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "referenciaDatos",
+            "type": "bytes32"
+          }
+        ],
+        "internalType": "struct CadenaDeFrio.Lectura[]",
+        "name": "",
+        "type": "tuple[]"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "name": "obtenerLote",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "string",
+            "name": "codigo",
+            "type": "string"
+          },
+          {
+            "internalType": "address",
+            "name": "laboratorio",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "hospital",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "transportista",
+            "type": "address"
+          },
+          {
+            "internalType": "enum CadenaDeFrio.EstadoLote",
+            "name": "estado",
+            "type": "uint8"
+          },
+          {
+            "internalType": "enum CadenaDeFrio.CausaCuarentena",
+            "name": "causaCuarentena",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint64",
+            "name": "registradoEn",
+            "type": "uint64"
+          },
+          {
+            "internalType": "uint64",
+            "name": "inicioTransporteEn",
+            "type": "uint64"
+          },
+          {
+            "internalType": "uint64",
+            "name": "recibidoEn",
+            "type": "uint64"
+          },
+          {
+            "internalType": "uint64",
+            "name": "cuarentenaEn",
+            "type": "uint64"
+          }
+        ],
+        "internalType": "struct CadenaDeFrio.Lote",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "codigo",
+        "type": "string"
+      },
+      {
+        "internalType": "address",
+        "name": "hospital",
+        "type": "address"
+      }
+    ],
+    "name": "registrarLote",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "name": "registrarRecepcion",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "int16",
+        "name": "temperatura",
+        "type": "int16"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "referenciaDatos",
+        "type": "bytes32"
+      }
+    ],
+    "name": "registrarTemperatura",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "callerConfirmation",
+        "type": "address"
+      }
+    ],
+    "name": "renounceRole",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      }
+    ],
+    "name": "revokeRole",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes4",
+        "name": "interfaceId",
+        "type": "bytes4"
+      }
+    ],
+    "name": "supportsInterface",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "int16",
+        "name": "temperatura",
+        "type": "int16"
+      }
+    ],
+    "name": "temperaturaPermitida",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "name": "totalLecturas",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "totalLotes",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  }
+]

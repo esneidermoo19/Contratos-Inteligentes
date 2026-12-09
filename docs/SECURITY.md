@@ -1,8 +1,9 @@
 # Security
 
-> **These contracts are an academic exercise. They have not been professionally audited and must not
-> be deployed to a public network or used with real funds.** Compiling and passing tests does not make
-> a contract secure.
+> **These contracts are an academic exercise. They have not been professionally audited.** Public
+> deployment is authorized **only on the Ethereum Sepolia testnet** (test ETH, no real value), done
+> manually with Remix + MetaMask. **Never deploy to Ethereum Mainnet or use real funds.** Compiling and
+> passing tests does not make a contract secure.
 
 ## 1. Measures implemented
 
@@ -69,18 +70,31 @@ See [TEST_RESULTS.md](TEST_RESULTS.md) for full details.
 * Reentrancy attacks with malicious receiver contracts (same and different milestone, payment and refund).
 * 16 mutation checks (deliberately broken rules), 15 detected; the survivor is a redundant protection.
 * Static search for dangerous constructs (none found).
+* The flattened Remix sources compile (solc-js 0.8.28, optimizer 200, cancun) to the same runtime
+  bytecode and ABI as the tested artifacts (`npm run remix:prepare`); changing the optimizer runs, the
+  EVM version or one constant is detected as different.
 * `npm audit`: 0 vulnerabilities in the runtime dependency; 25 in dev-only tooling with no upstream fix,
   not part of the deployed bytecode.
 
 **Not performed:** professional audit, Slither or other static analyzers, fuzzing / invariant testing
-tools, formal verification, deployment to a public testnet.
+tools, formal verification. The Sepolia deployment is pending (manual, by the project owner).
 
 ## 6. Keys and networks
 
-* `hardhat.config.js` only defines local networks; `scripts/deploy.js` and `scripts/demo.js` refuse
-  any chainId other than 31337.
+* **Hardhat is local only.** `hardhat.config.js` defines only local networks; `scripts/deploy.js` and
+  `scripts/demo.js` refuse any chainId other than 31337. There is no Hardhat keystore or key configuration.
+* **Public deployment is manual:** Remix IDE + MetaMask on **Sepolia** (see
+  [DEPLOY_SEPOLIA_REMIX.md](DEPLOY_SEPOLIA_REMIX.md)). The private key stays inside MetaMask; it is never
+  requested, typed into a terminal, stored in this repository or sent to any assistant or service.
+* Use a **dedicated MetaMask account** with no real funds for the deployment. Never share a seed phrase.
+* **Mainnet is never a target:** `scripts/check-sepolia.js` only reads, and aborts if the RPC chainId is
+  not 11155111 (tested against a Mainnet RPC: it refuses). Before confirming any Remix transaction,
+  check that Remix shows chain `11155111` and MetaMask shows *Sepolia*.
+* `config/sepolia.json` contains only public data (chain id, public RPC URLs, contract addresses).
 * The accounts of `npx hardhat node` use **publicly known** test private keys. Never send real funds to
   them and never reuse them on a real network.
-* The project contains no private keys, seed phrases, RPC URLs or API keys. `.env*` and `*.key` files
-  are git-ignored. If a public deployment is ever authorized, use Hardhat's keystore
-  (`npx hardhat keystore set …`) or environment variables, never hard-coded secrets.
+* The project contains no private keys, seed phrases or API keys. `.env*` and `*.key` files are
+  git-ignored. An Etherscan API key, if used for verification, belongs in the Remix plugin, not here.
+* **Integrity of what is deployed:** `npm run remix:prepare` proves each `remix/*.sol` compiles to the
+  tested runtime bytecode, and `npm run sepolia:check` proves the code at each Sepolia address is that
+  same bytecode.

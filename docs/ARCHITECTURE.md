@@ -26,7 +26,10 @@ call each other; each one can be deployed, tested and used on its own.
 | Runtime | Node.js / npm | ≥ 22.10 (tested on 24.16) | Required by Hardhat 3 |
 
 Compiler settings: optimizer enabled (200 runs), EVM target `cancun`. Only local networks are
-configured (`default` in-process chain and `localhost` node, chainId 31337).
+configured in Hardhat (`default` in-process chain and `localhost` node, chainId 31337).
+
+Additional dev tool: `solc` 0.8.28 (solc-js, the compiler Remix uses), only to prove that the flattened
+Remix files compile to the tested bytecode.
 
 ## 3. Project structure
 
@@ -40,6 +43,11 @@ test/                       one independent Mocha suite per contract
 scripts/
   deploy.js                 deploys the five contracts to a local chain (refuses other chains)
   demo.js                   end-to-end scenario on a running local node
+  prepare-remix.js          flatten + ABI export + bytecode/ABI equivalence check (no network)
+  check-sepolia.js          read-only verification of the Sepolia deployment (Sepolia only)
+remix/                      generated flattened single-file sources for Remix / Etherscan
+abi/                        generated ABIs + index.json (roles, units, compiler settings)
+config/sepolia.json         chain id, public RPC endpoints, explorer, deployed addresses
 docs/                       this documentation
 reports/                    raw outputs of compile, tests, coverage, gas and npm audit
 hardhat.config.js  package.json  .gitignore  README.md
@@ -49,7 +57,27 @@ Adaptation compared with the structure proposed in the exercise: `contracts/mock
 `docs/TEST_RESULTS.md` and `reports/` were added. Hardhat 3 normally deploys with Ignition modules; a
 plain `scripts/deploy.js` was kept because the exercise asked for it.
 
-## 4. Design decisions shared by all contracts
+## 4. Development and deployment workflow
+
+Local development and public deployment are deliberately separated:
+
+```
+LOCAL (Hardhat, no keys, chainId 31337)          PUBLIC (manual, Ethereum Sepolia 11155111)
+contracts/*.sol → compile → 213 tests            remix/*.sol → Remix IDE → MetaMask → Sepolia
+             └── npm run remix:prepare ──────────────┘                                  │
+                 (flatten, export ABI, prove same bytecode as tested)                   │
+config/sepolia.json ◄────────── deployed addresses (public) ────────────────────────────┘
+      └── npm run sepolia:check (read-only: right chain, same bytecode, deployer roles)
+```
+
+* Hardhat never connects to a public network and stores no private key; there is no Hardhat keystore.
+* The person deploying uses Remix + MetaMask; their key never leaves MetaMask.
+* Flattened files are used in Remix so OpenZeppelin is pinned to 5.6.1 (Remix would otherwise resolve
+  npm imports on its own) and so Etherscan can verify them as a single file.
+* Nothing targets Ethereum Mainnet: `check-sepolia.js` aborts on any chainId other than 11155111, and
+  every generated file and guide states "Sepolia only".
+
+## 5. Design decisions shared by all contracts
 
 | Decision | How it is applied | Reason |
 |---|---|---|
@@ -68,7 +96,7 @@ plain `scripts/deploy.js` was kept because the exercise asked for it.
 | **No `receive` / `fallback`** | Plain ETH sent to AgroPay / GovTrust reverts | Every wei in custody is attributed to a transaction / contract |
 | **Custody accounting** | `totalEnCustodia` and per-record balances | Lets anyone check that recorded balances equal the real ETH balance |
 
-## 5. Roles per contract
+## 6. Roles per contract
 
 | Contract | Global roles (AccessControl) | Per-record actors |
 |---|---|---|
@@ -80,7 +108,7 @@ plain `scripts/deploy.js` was kept because the exercise asked for it.
 
 Observers, buyers (Miel) and voters need no role: queries are public and voting is authorized by proof.
 
-## 6. State machines
+## 7. State machines
 
 ### CadenaDeFrio – batch
 ```mermaid
@@ -145,7 +173,7 @@ stateDiagram-v2
   Pagado --> [*]
 ```
 
-## 7. Relationship with the reference project
+## 8. Relationship with the reference project
 
 The classmate's project (`Trabajos_BlockChain.zip`) was only read, never extracted, copied or
 modified. It was used to identify tools (Solidity ^0.8.20, Remix, ethers v6, a Hardhat node) and

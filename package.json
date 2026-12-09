@@ -16,7 +16,9 @@
     "deploy:inprocess": "hardhat run scripts/deploy.js",
     "demo:local": "hardhat run scripts/demo.js --network localhost",
     "coverage": "hardhat test mocha --coverage",
-    "gas": "hardhat test mocha --gas-stats"
+    "gas": "hardhat test mocha --gas-stats",
+    "remix:prepare": "hardhat compile && node scripts/prepare-remix.js",
+    "sepolia:check": "node scripts/check-sepolia.js config/sepolia.json"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^4.0.0",
@@ -24,7 +26,8 @@
     "chai": "^5.3.3",
     "ethers": "^6.17.0",
     "hardhat": "^3.25.0",
-    "mocha": "^12.0.3"
+    "mocha": "^12.0.3",
+    "solc": "0.8.28"
   },
   "dependencies": {
     "@openzeppelin/contracts": "^5.6.1"

@@ -1,0 +1,1035 @@
+[
+  {
+    "inputs": [],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+  },
+  {
+    "inputs": [],
+    "name": "AccessControlBadConfirmation",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "neededRole",
+        "type": "bytes32"
+      }
+    ],
+    "name": "AccessControlUnauthorizedAccount",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "codigo",
+        "type": "string"
+      }
+    ],
+    "name": "CodigoDuplicado",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "CodigoInvalido",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "DireccionInvalida",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "enum Miel.EstadoLote",
+        "name": "actual",
+        "type": "uint8"
+      }
+    ],
+    "name": "EstadoInvalido",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint16",
+        "name": "humedad",
+        "type": "uint16"
+      }
+    ],
+    "name": "HumedadFueraDeRangoFisico",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "name": "LoteInexistente",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "name": "LoteRechazado",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "laboratorio",
+        "type": "address"
+      }
+    ],
+    "name": "NoAutorizado",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "cuenta",
+        "type": "address"
+      }
+    ],
+    "name": "NoEsLaboratorioDelLote",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "name": "SinCertificado",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "laboratorio",
+        "type": "address"
+      }
+    ],
+    "name": "YaAutorizado",
+    "type": "error"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "bool",
+        "name": "aprobado",
+        "type": "bool"
+      },
+      {
+        "indexed": false,
+        "internalType": "bool",
+        "name": "cumpleHumedad",
+        "type": "bool"
+      },
+      {
+        "indexed": false,
+        "internalType": "bool",
+        "name": "cumpleHmf",
+        "type": "bool"
+      },
+      {
+        "indexed": false,
+        "internalType": "bool",
+        "name": "cumpleDeltaC13",
+        "type": "bool"
+      }
+    ],
+    "name": "DictamenEmitido",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "laboratorio",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "porCooperativa",
+        "type": "address"
+      }
+    ],
+    "name": "LaboratorioAutorizado",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "laboratorio",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "porCooperativa",
+        "type": "address"
+      }
+    ],
+    "name": "LaboratorioRevocado",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "numeroCertificado",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "huella",
+        "type": "bytes32"
+      }
+    ],
+    "name": "LoteCertificado",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "codigo",
+        "type": "string"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "cooperativa",
+        "type": "address"
+      }
+    ],
+    "name": "LoteRegistrado",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "laboratorio",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint16",
+        "name": "humedad",
+        "type": "uint16"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint32",
+        "name": "hmf",
+        "type": "uint32"
+      },
+      {
+        "indexed": false,
+        "internalType": "int32",
+        "name": "deltaC13",
+        "type": "int32"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "referenciaInforme",
+        "type": "bytes32"
+      }
+    ],
+    "name": "ResultadosEnviados",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "previousAdminRole",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "newAdminRole",
+        "type": "bytes32"
+      }
+    ],
+    "name": "RoleAdminChanged",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "sender",
+        "type": "address"
+      }
+    ],
+    "name": "RoleGranted",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "sender",
+        "type": "address"
+      }
+    ],
+    "name": "RoleRevoked",
+    "type": "event"
+  },
+  {
+    "inputs": [],
+    "name": "COOPERATIVA_ROLE",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "DEFAULT_ADMIN_ROLE",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "DELTA_C13_MAXIMO",
+    "outputs": [
+      {
+        "internalType": "int32",
+        "name": "",
+        "type": "int32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "HMF_MAXIMO",
+    "outputs": [
+      {
+        "internalType": "uint32",
+        "name": "",
+        "type": "uint32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "HUMEDAD_FISICA_MAXIMA",
+    "outputs": [
+      {
+        "internalType": "uint16",
+        "name": "",
+        "type": "uint16"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "HUMEDAD_MAXIMA",
+    "outputs": [
+      {
+        "internalType": "uint16",
+        "name": "",
+        "type": "uint16"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "LABORATORIO_ROLE",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "laboratorio",
+        "type": "address"
+      }
+    ],
+    "name": "autorizarLaboratorio",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "name": "certificarLote",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "numero",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "name": "consultarEstado",
+    "outputs": [
+      {
+        "internalType": "enum Miel.EstadoLote",
+        "name": "",
+        "type": "uint8"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "name": "emitirDictamen",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint16",
+        "name": "humedad",
+        "type": "uint16"
+      },
+      {
+        "internalType": "uint32",
+        "name": "hmf",
+        "type": "uint32"
+      },
+      {
+        "internalType": "int32",
+        "name": "deltaC13",
+        "type": "int32"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "referenciaInforme",
+        "type": "bytes32"
+      }
+    ],
+    "name": "enviarResultados",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "name": "estaCertificado",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint16",
+        "name": "humedad",
+        "type": "uint16"
+      },
+      {
+        "internalType": "uint32",
+        "name": "hmf",
+        "type": "uint32"
+      },
+      {
+        "internalType": "int32",
+        "name": "deltaC13",
+        "type": "int32"
+      }
+    ],
+    "name": "evaluarParametros",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "cumpleHumedad",
+        "type": "bool"
+      },
+      {
+        "internalType": "bool",
+        "name": "cumpleHmf",
+        "type": "bool"
+      },
+      {
+        "internalType": "bool",
+        "name": "cumpleDeltaC13",
+        "type": "bool"
+      },
+      {
+        "internalType": "bool",
+        "name": "aprobado",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      }
+    ],
+    "name": "getRoleAdmin",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      }
+    ],
+    "name": "grantRole",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      }
+    ],
+    "name": "hasRole",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "name": "obtenerCertificado",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "numero",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "loteId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "laboratorio",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "huella",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint64",
+            "name": "emitidoEn",
+            "type": "uint64"
+          }
+        ],
+        "internalType": "struct Miel.Certificado",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "name": "obtenerDictamen",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "bool",
+            "name": "cumpleHumedad",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "cumpleHmf",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "cumpleDeltaC13",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "aprobado",
+            "type": "bool"
+          },
+          {
+            "internalType": "uint64",
+            "name": "emitidoEn",
+            "type": "uint64"
+          }
+        ],
+        "internalType": "struct Miel.Dictamen",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "name": "obtenerHistorial",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "enum Miel.EstadoLote",
+            "name": "estado",
+            "type": "uint8"
+          },
+          {
+            "internalType": "address",
+            "name": "actor",
+            "type": "address"
+          },
+          {
+            "internalType": "uint64",
+            "name": "fecha",
+            "type": "uint64"
+          }
+        ],
+        "internalType": "struct Miel.EntradaHistorial[]",
+        "name": "",
+        "type": "tuple[]"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "name": "obtenerLote",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "string",
+            "name": "codigo",
+            "type": "string"
+          },
+          {
+            "internalType": "address",
+            "name": "cooperativa",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "laboratorio",
+            "type": "address"
+          },
+          {
+            "internalType": "enum Miel.EstadoLote",
+            "name": "estado",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint64",
+            "name": "registradoEn",
+            "type": "uint64"
+          }
+        ],
+        "internalType": "struct Miel.Lote",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "name": "obtenerResultados",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint16",
+            "name": "humedad",
+            "type": "uint16"
+          },
+          {
+            "internalType": "uint32",
+            "name": "hmf",
+            "type": "uint32"
+          },
+          {
+            "internalType": "int32",
+            "name": "deltaC13",
+            "type": "int32"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "referenciaInforme",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint64",
+            "name": "enviadoEn",
+            "type": "uint64"
+          }
+        ],
+        "internalType": "struct Miel.Resultados",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "codigo",
+        "type": "string"
+      }
+    ],
+    "name": "registrarLote",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "callerConfirmation",
+        "type": "address"
+      }
+    ],
+    "name": "renounceRole",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "laboratorio",
+        "type": "address"
+      }
+    ],
+    "name": "revocarLaboratorio",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      }
+    ],
+    "name": "revokeRole",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes4",
+        "name": "interfaceId",
+        "type": "bytes4"
+      }
+    ],
+    "name": "supportsInterface",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "totalCertificados",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "totalLotes",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  }
+]

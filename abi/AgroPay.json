@@ -1,0 +1,1303 @@
+[
+  {
+    "inputs": [],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+  },
+  {
+    "inputs": [],
+    "name": "AccessControlBadConfirmation",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "neededRole",
+        "type": "bytes32"
+      }
+    ],
+    "name": "AccessControlUnauthorizedAccount",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint16",
+        "name": "acidez",
+        "type": "uint16"
+      }
+    ],
+    "name": "AcidezFueraDeEscala",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "codigo",
+        "type": "string"
+      }
+    ],
+    "name": "CodigoDuplicado",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "CodigoInvalido",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "CompradorEsProductor",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      }
+    ],
+    "name": "DepositoDuplicado",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "DireccionInvalida",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "enum AgroPay.EstadoTransaccion",
+        "name": "actual",
+        "type": "uint8"
+      }
+    ],
+    "name": "EstadoInvalido",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "requerido",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "disponible",
+        "type": "uint256"
+      }
+    ],
+    "name": "FondosInsuficientes",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "name": "LoteInexistente",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      }
+    ],
+    "name": "LoteYaComprometido",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "esperado",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "recibido",
+        "type": "uint256"
+      }
+    ],
+    "name": "MontoIncorrecto",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "evaluador",
+        "type": "address"
+      }
+    ],
+    "name": "NoAutorizado",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "cuenta",
+        "type": "address"
+      }
+    ],
+    "name": "NoEsComprador",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "cuenta",
+        "type": "address"
+      }
+    ],
+    "name": "NoEsEvaluadorDeLaTransaccion",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "cuenta",
+        "type": "address"
+      }
+    ],
+    "name": "NoEsProductor",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "PrecioInvalido",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "ReentrancyGuardReentrantCall",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      }
+    ],
+    "name": "SinFondosParaReembolsar",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      }
+    ],
+    "name": "TransaccionInexistente",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      }
+    ],
+    "name": "TransaccionRechazada",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "destino",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "monto",
+        "type": "uint256"
+      }
+    ],
+    "name": "TransferenciaFallida",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "evaluador",
+        "type": "address"
+      }
+    ],
+    "name": "YaAutorizado",
+    "type": "error"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "comprador",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "monto",
+        "type": "uint256"
+      }
+    ],
+    "name": "CompradorReembolsado",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "evaluador",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "bool",
+        "name": "aprobado",
+        "type": "bool"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "motivo",
+        "type": "bytes32"
+      }
+    ],
+    "name": "DictamenEmitido",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "evaluador",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "porAuditor",
+        "type": "address"
+      }
+    ],
+    "name": "EvaluadorAutorizado",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "evaluador",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "porAuditor",
+        "type": "address"
+      }
+    ],
+    "name": "EvaluadorRevocado",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "comprador",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "monto",
+        "type": "uint256"
+      }
+    ],
+    "name": "FondosDepositados",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "codigo",
+        "type": "string"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "productor",
+        "type": "address"
+      }
+    ],
+    "name": "LoteRegistrado",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "productor",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "monto",
+        "type": "uint256"
+      }
+    ],
+    "name": "PagoLiberado",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "evaluador",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "int16",
+        "name": "temperatura",
+        "type": "int16"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint16",
+        "name": "acidez",
+        "type": "uint16"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "referenciaInforme",
+        "type": "bytes32"
+      }
+    ],
+    "name": "ResultadosEvaluacionEnviados",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "previousAdminRole",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "newAdminRole",
+        "type": "bytes32"
+      }
+    ],
+    "name": "RoleAdminChanged",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "sender",
+        "type": "address"
+      }
+    ],
+    "name": "RoleGranted",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "sender",
+        "type": "address"
+      }
+    ],
+    "name": "RoleRevoked",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "comprador",
+        "type": "address"
+      }
+    ],
+    "name": "TransaccionAprobada",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "comprador",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "address",
+        "name": "productor",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "precio",
+        "type": "uint256"
+      }
+    ],
+    "name": "TransaccionCreada",
+    "type": "event"
+  },
+  {
+    "inputs": [],
+    "name": "AUDITOR_ROLE",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "DEFAULT_ADMIN_ROLE",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "EVALUADOR_ROLE",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "PH_MAXIMO_ESCALA",
+    "outputs": [
+      {
+        "internalType": "uint16",
+        "name": "",
+        "type": "uint16"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      }
+    ],
+    "name": "aprobarTransaccion",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "evaluador",
+        "type": "address"
+      }
+    ],
+    "name": "autorizarEvaluador",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      }
+    ],
+    "name": "consultarEstado",
+    "outputs": [
+      {
+        "internalType": "enum AgroPay.EstadoTransaccion",
+        "name": "",
+        "type": "uint8"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "precio",
+        "type": "uint256"
+      }
+    ],
+    "name": "crearTransaccion",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      }
+    ],
+    "name": "depositarFondos",
+    "outputs": [],
+    "stateMutability": "payable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bool",
+        "name": "aprobado",
+        "type": "bool"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "motivo",
+        "type": "bytes32"
+      }
+    ],
+    "name": "emitirDictamen",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "int16",
+        "name": "temperatura",
+        "type": "int16"
+      },
+      {
+        "internalType": "uint16",
+        "name": "acidez",
+        "type": "uint16"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "referenciaInforme",
+        "type": "bytes32"
+      }
+    ],
+    "name": "enviarResultados",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      }
+    ],
+    "name": "getRoleAdmin",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      }
+    ],
+    "name": "grantRole",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      }
+    ],
+    "name": "hasRole",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      }
+    ],
+    "name": "liberarPago",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      }
+    ],
+    "name": "obtenerEvaluacion",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "int16",
+            "name": "temperatura",
+            "type": "int16"
+          },
+          {
+            "internalType": "uint16",
+            "name": "acidez",
+            "type": "uint16"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "referenciaInforme",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "bool",
+            "name": "dictamenEmitido",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "aprobado",
+            "type": "bool"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "motivoDictamen",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint64",
+            "name": "resultadosEn",
+            "type": "uint64"
+          },
+          {
+            "internalType": "uint64",
+            "name": "dictamenEn",
+            "type": "uint64"
+          }
+        ],
+        "internalType": "struct AgroPay.Evaluacion",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      }
+    ],
+    "name": "obtenerHistorialPagos",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "transaccionId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "enum AgroPay.TipoMovimiento",
+            "name": "tipo",
+            "type": "uint8"
+          },
+          {
+            "internalType": "address",
+            "name": "desde",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "hacia",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "monto",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint64",
+            "name": "fecha",
+            "type": "uint64"
+          }
+        ],
+        "internalType": "struct AgroPay.Movimiento[]",
+        "name": "historial",
+        "type": "tuple[]"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "name": "obtenerLote",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "string",
+            "name": "codigo",
+            "type": "string"
+          },
+          {
+            "internalType": "address",
+            "name": "productor",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "transaccionId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint64",
+            "name": "registradoEn",
+            "type": "uint64"
+          }
+        ],
+        "internalType": "struct AgroPay.Lote",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "desde",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "cantidad",
+        "type": "uint256"
+      }
+    ],
+    "name": "obtenerMovimientos",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "transaccionId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "enum AgroPay.TipoMovimiento",
+            "name": "tipo",
+            "type": "uint8"
+          },
+          {
+            "internalType": "address",
+            "name": "desde",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "hacia",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "monto",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint64",
+            "name": "fecha",
+            "type": "uint64"
+          }
+        ],
+        "internalType": "struct AgroPay.Movimiento[]",
+        "name": "pagina",
+        "type": "tuple[]"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      }
+    ],
+    "name": "obtenerTransaccion",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "loteId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "comprador",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "productor",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "evaluador",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "precio",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "depositado",
+            "type": "uint256"
+          },
+          {
+            "internalType": "enum AgroPay.EstadoTransaccion",
+            "name": "estado",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint64",
+            "name": "creadaEn",
+            "type": "uint64"
+          }
+        ],
+        "internalType": "struct AgroPay.Transaccion",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      }
+    ],
+    "name": "reembolsarComprador",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "codigo",
+        "type": "string"
+      }
+    ],
+    "name": "registrarLote",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "loteId",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "callerConfirmation",
+        "type": "address"
+      }
+    ],
+    "name": "renounceRole",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "evaluador",
+        "type": "address"
+      }
+    ],
+    "name": "revocarEvaluador",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      }
+    ],
+    "name": "revokeRole",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes4",
+        "name": "interfaceId",
+        "type": "bytes4"
+      }
+    ],
+    "name": "supportsInterface",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "totalEnCustodia",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "totalLotes",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "totalMovimientos",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "totalTransacciones",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  }
+]

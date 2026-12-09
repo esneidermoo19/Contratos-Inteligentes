@@ -1,0 +1,1074 @@
+[
+  {
+    "inputs": [],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+  },
+  {
+    "inputs": [],
+    "name": "AccessControlBadConfirmation",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "neededRole",
+        "type": "bytes32"
+      }
+    ],
+    "name": "AccessControlUnauthorizedAccount",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      }
+    ],
+    "name": "ContratoInexistente",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "DescripcionInvalida",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "DireccionInvalida",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "hitoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "enum GovTrust.EstadoHito",
+        "name": "actual",
+        "type": "uint8"
+      }
+    ],
+    "name": "EstadoInvalido",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "hitoId",
+        "type": "uint256"
+      }
+    ],
+    "name": "HitoInexistente",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "hitoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "enum GovTrust.EstadoHito",
+        "name": "actual",
+        "type": "uint8"
+      }
+    ],
+    "name": "HitoNoAprobado",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "hitoId",
+        "type": "uint256"
+      }
+    ],
+    "name": "HitoYaPagado",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "MontoInvalido",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "cuenta",
+        "type": "address"
+      }
+    ],
+    "name": "NoEsContratista",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "cuenta",
+        "type": "address"
+      }
+    ],
+    "name": "NoEsEntidadDelContrato",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "cuenta",
+        "type": "address"
+      }
+    ],
+    "name": "NoEsSupervisor",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "ReentrancyGuardReentrantCall",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "RolesNoDistintos",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "requerido",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "disponible",
+        "type": "uint256"
+      }
+    ],
+    "name": "SaldoInsuficiente",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "destino",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "monto",
+        "type": "uint256"
+      }
+    ],
+    "name": "TransferenciaFallida",
+    "type": "error"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "hitoId",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "evidencia",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint32",
+        "name": "reporte",
+        "type": "uint32"
+      }
+    ],
+    "name": "AvanceReportado",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "entidad",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "contratista",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "address",
+        "name": "supervisor",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "referenciaDocumento",
+        "type": "bytes32"
+      }
+    ],
+    "name": "ContratoCreado",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "entidad",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "monto",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "saldo",
+        "type": "uint256"
+      }
+    ],
+    "name": "GarantiaRegistrada",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "hitoId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "supervisor",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "observacion",
+        "type": "bytes32"
+      }
+    ],
+    "name": "HitoAprobado",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "hitoId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "supervisor",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "observacion",
+        "type": "bytes32"
+      }
+    ],
+    "name": "HitoRechazado",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "hitoId",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "descripcion",
+        "type": "string"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "monto",
+        "type": "uint256"
+      }
+    ],
+    "name": "HitoRegistrado",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "hitoId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "contratista",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "monto",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "saldoRestante",
+        "type": "uint256"
+      }
+    ],
+    "name": "PagoLiberado",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "previousAdminRole",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "newAdminRole",
+        "type": "bytes32"
+      }
+    ],
+    "name": "RoleAdminChanged",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "sender",
+        "type": "address"
+      }
+    ],
+    "name": "RoleGranted",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "sender",
+        "type": "address"
+      }
+    ],
+    "name": "RoleRevoked",
+    "type": "event"
+  },
+  {
+    "inputs": [],
+    "name": "DEFAULT_ADMIN_ROLE",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "ENTIDAD_ROLE",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "hitoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "observacion",
+        "type": "bytes32"
+      }
+    ],
+    "name": "aprobarHito",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      }
+    ],
+    "name": "consultarSaldo",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "contratista",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "supervisor",
+        "type": "address"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "referenciaDocumento",
+        "type": "bytes32"
+      }
+    ],
+    "name": "crearContrato",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      }
+    ],
+    "name": "getRoleAdmin",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      }
+    ],
+    "name": "grantRole",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      }
+    ],
+    "name": "hasRole",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "hitoId",
+        "type": "uint256"
+      }
+    ],
+    "name": "liberarPago",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      }
+    ],
+    "name": "montoPendiente",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "total",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      }
+    ],
+    "name": "obtenerContrato",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "entidad",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "contratista",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "supervisor",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "referenciaDocumento",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint256",
+            "name": "saldo",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalDepositado",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalPagado",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalHitos",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint64",
+            "name": "creadoEn",
+            "type": "uint64"
+          }
+        ],
+        "internalType": "struct GovTrust.Contrato",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      }
+    ],
+    "name": "obtenerHistorialAprobaciones",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "uint256",
+            "name": "hitoId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bool",
+            "name": "aprobado",
+            "type": "bool"
+          },
+          {
+            "internalType": "address",
+            "name": "supervisor",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "evidenciaRevisada",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "observacion",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint64",
+            "name": "fecha",
+            "type": "uint64"
+          }
+        ],
+        "internalType": "struct GovTrust.Revision[]",
+        "name": "",
+        "type": "tuple[]"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "hitoId",
+        "type": "uint256"
+      }
+    ],
+    "name": "obtenerHito",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "string",
+            "name": "descripcion",
+            "type": "string"
+          },
+          {
+            "internalType": "uint256",
+            "name": "monto",
+            "type": "uint256"
+          },
+          {
+            "internalType": "enum GovTrust.EstadoHito",
+            "name": "estado",
+            "type": "uint8"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "evidencia",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint32",
+            "name": "reportes",
+            "type": "uint32"
+          },
+          {
+            "internalType": "uint64",
+            "name": "reportadoEn",
+            "type": "uint64"
+          },
+          {
+            "internalType": "uint64",
+            "name": "resueltoEn",
+            "type": "uint64"
+          },
+          {
+            "internalType": "uint64",
+            "name": "pagadoEn",
+            "type": "uint64"
+          }
+        ],
+        "internalType": "struct GovTrust.Hito",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "hitoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "observacion",
+        "type": "bytes32"
+      }
+    ],
+    "name": "rechazarHito",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      }
+    ],
+    "name": "registrarGarantia",
+    "outputs": [],
+    "stateMutability": "payable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "string",
+        "name": "descripcion",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "monto",
+        "type": "uint256"
+      }
+    ],
+    "name": "registrarHito",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "hitoId",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "callerConfirmation",
+        "type": "address"
+      }
+    ],
+    "name": "renounceRole",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "contratoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "hitoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "evidencia",
+        "type": "bytes32"
+      }
+    ],
+    "name": "reportarAvance",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      }
+    ],
+    "name": "revokeRole",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes4",
+        "name": "interfaceId",
+        "type": "bytes4"
+      }
+    ],
+    "name": "supportsInterface",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "totalContratos",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "totalEnCustodia",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  }
+]

@@ -26,6 +26,8 @@ npm install
 | Deploy to the local node | `npm run deploy:local` (second terminal) |
 | End-to-end demo on the local node | `npm run demo:local` (after deploying) |
 | Deploy to a throw-away in-process chain | `npm run deploy:inprocess` |
+| Generate Remix files + ABIs and prove they match the tested bytecode | `npm run remix:prepare` |
+| Read-only check of the Sepolia deployment (after filling `config/sepolia.json`) | `npm run sepolia:check` |
 
 Expected result of `npm test`: `213 passing`.
 
@@ -125,14 +127,30 @@ To interact manually, open a console attached to the node:
 npx hardhat console --network localhost
 ```
 
-## 6. Adding a test
+## 6. Rehearsing the Remix deployment locally
+
+`npm run remix:prepare` already recompiles every `remix/*.sol` with solc-js 0.8.28 and compares it with
+the tested artifacts. To rehearse the whole public flow without Sepolia:
+
+1. `npx hardhat node`.
+2. Compile `remix/*.sol` with solc-js (settings of the file header) and deploy that bytecode to
+   `http://127.0.0.1:8545` with no constructor arguments (exactly what Remix does).
+3. Write a config like `config/sepolia.json` with `"rpcUrls": ["http://127.0.0.1:8545"]` and the addresses,
+   then run `node scripts/check-sepolia.js <that-config> --local-test`. The `--local-test` flag is
+   accepted only for localhost RPC URLs and chainId 31337.
+
+This rehearsal was run on 2026-12-09: the five Remix-compiled contracts matched the tested bytecode,
+the deployer held its roles, wrong/swapped addresses were reported, and `npm run demo:local` against
+them finished with its 13 expected rejections.
+
+## 7. Adding a test
 
 1. Reuse or create a fixture that reaches the required state.
 2. Write one `it` per behaviour, with the expected error name *and* arguments.
 3. For a new rule, also verify it with a mutation check (§4).
 4. Run `npm test` and `npm run coverage`; coverage should stay at 100 %.
 
-## 7. Troubleshooting
+## 8. Troubleshooting
 
 | Symptom | Cause / fix |
 |---|---|

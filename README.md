@@ -10,7 +10,8 @@ Five independent Ethereum smart contracts written in Solidity, built and tested 
 | **AgroPay** | Escrow for a purchase: the buyer's deposit reaches the producer only after an authorized oracle approves the batch and the buyer confirms; rejected → refund. |
 | **GovTrust** | Escrow of a public-contract guarantee: each milestone is paid only after supervisor approval, once, and never beyond the available balance. |
 
-> **Academic project.** Not audited. Do not deploy to a public network or use real funds.
+> **Academic project.** Not audited. Public deployment is limited to the **Ethereum Sepolia testnet**,
+> done manually with Remix + MetaMask; never Ethereum Mainnet, never real funds.
 > Votacion does not provide vote secrecy. See [docs/SECURITY.md](docs/SECURITY.md).
 
 ## Status
@@ -45,6 +46,21 @@ npm run demo:local   # terminal 2: run a scenario per contract (valid + forbidde
 
 On Windows PowerShell, if scripts are blocked, use `npm.cmd` / `npx.cmd`.
 
+## Deployment workflow
+
+Local development and public deployment are independent:
+
+| Stage | Tool | Command / guide |
+|---|---|---|
+| Develop, compile, test | Hardhat (local only, no keys) | `npm test` |
+| Prepare files for Remix | Hardhat flatten + solc-js check | `npm run remix:prepare` → `remix/*.sol`, `abi/*.json` |
+| Deploy to Sepolia | **You**, with Remix IDE + MetaMask | [docs/DEPLOY_SEPOLIA_REMIX.md](docs/DEPLOY_SEPOLIA_REMIX.md) |
+| Record addresses | edit `config/sepolia.json` | addresses are public |
+| Verify the deployment (read-only) | public Sepolia RPC | `npm run sepolia:check` |
+
+`remix:prepare` checks that every flattened file compiles, with the Remix settings, to **exactly the
+runtime bytecode and ABI that passed the tests**. `sepolia:check` refuses any chain other than Sepolia.
+
 Test a single contract:
 
 ```bash
@@ -63,6 +79,11 @@ contracts/mocks/       attacker contracts used only by the reentrancy tests
 test/                  one Mocha + Chai suite per contract
 scripts/deploy.js      deployment to a local chain (refuses any other chain)
 scripts/demo.js        end-to-end demonstration on the local node
+scripts/prepare-remix.js  flatten + ABI export + bytecode equivalence check for Remix
+scripts/check-sepolia.js  read-only verification of the Sepolia deployment
+remix/                 flattened single-file sources to deploy with Remix (generated)
+abi/                   ABI of each contract + index.json with roles, units and settings (generated)
+config/sepolia.json    Sepolia chain id, public RPC endpoints and deployed addresses
 docs/                  documentation (below)
 reports/               raw outputs of compile, tests, coverage, gas and npm audit
 hardhat.config.js      Hardhat 3 configuration (local networks only)
@@ -78,6 +99,7 @@ hardhat.config.js      Hardhat 3 configuration (local networks only)
 | [SECURITY.md](docs/SECURITY.md) | Security measures, privacy, trust assumptions, limitations, what was and was not verified |
 | [TESTING_GUIDE.md](docs/TESTING_GUIDE.md) | How to run, read and extend the tests; local node walkthrough |
 | [TEST_RESULTS.md](docs/TEST_RESULTS.md) | Test results report with coverage, mutation checks, deployment and demo results |
+| [DEPLOY_SEPOLIA_REMIX.md](docs/DEPLOY_SEPOLIA_REMIX.md) | Step-by-step manual deployment to Sepolia with Remix + MetaMask, role setup, verification |
 
 ## Units
 
@@ -102,7 +124,7 @@ Solidity 0.8.28 · Hardhat 3.25 · OpenZeppelin Contracts 5.6.1 (`AccessControl`
 
 A classmate's project (`Trabajos_BlockChain.zip`) was consulted read-only to identify tools. No code was
 copied and its files were not modified; this is an independent implementation (see
-[ARCHITECTURE.md §7](docs/ARCHITECTURE.md#7-relationship-with-the-reference-project)).
+[ARCHITECTURE.md §8](docs/ARCHITECTURE.md#8-relationship-with-the-reference-project)).
 
 ## License
 

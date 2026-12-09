@@ -1,0 +1,17 @@
+{
+  "network": "Ethereum Sepolia (testnet)",
+  "chainId": 11155111,
+  "rpcUrls": [
+    "https://ethereum-sepolia-rpc.publicnode.com",
+    "https://1rpc.io/sepolia"
+  ],
+  "explorer": "https://sepolia.etherscan.io",
+  "deployer": "",
+  "contracts": {
+    "CadenaDeFrio": { "address": "", "deploymentTx": "" },
+    "Miel": { "address": "", "deploymentTx": "" },
+    "Votacion": { "address": "", "deploymentTx": "" },
+    "AgroPay": { "address": "", "deploymentTx": "" },
+    "GovTrust": { "address": "", "deploymentTx": "" }
+  }
+}

@@ -1,0 +1,946 @@
+[
+  {
+    "inputs": [],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+  },
+  {
+    "inputs": [],
+    "name": "AccessControlBadConfirmation",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "neededRole",
+        "type": "bytes32"
+      }
+    ],
+    "name": "AccessControlUnauthorizedAccount",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "enum Votacion.EstadoProceso",
+        "name": "actual",
+        "type": "uint8"
+      }
+    ],
+    "name": "EstadoInvalido",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint64",
+        "name": "ahora",
+        "type": "uint64"
+      }
+    ],
+    "name": "FueraDelPeriodo",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "cuenta",
+        "type": "address"
+      }
+    ],
+    "name": "NoEsOrganizador",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "cantidad",
+        "type": "uint256"
+      }
+    ],
+    "name": "NumeroDeOpcionesInvalido",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "opcion",
+        "type": "uint256"
+      }
+    ],
+    "name": "OpcionInexistente",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "indice",
+        "type": "uint256"
+      }
+    ],
+    "name": "OpcionVacia",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint64",
+        "name": "fin",
+        "type": "uint64"
+      }
+    ],
+    "name": "PeriodoFinalizado",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint64",
+        "name": "inicio",
+        "type": "uint64"
+      },
+      {
+        "internalType": "uint64",
+        "name": "fin",
+        "type": "uint64"
+      }
+    ],
+    "name": "PeriodoInvalido",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint64",
+        "name": "fin",
+        "type": "uint64"
+      }
+    ],
+    "name": "PeriodoNoFinalizado",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      }
+    ],
+    "name": "ProcesoInexistente",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "RaizInvalida",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      }
+    ],
+    "name": "ResultadosNoDisponibles",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "TituloInvalido",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "votante",
+        "type": "address"
+      }
+    ],
+    "name": "VotanteNoAutorizado",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "votante",
+        "type": "address"
+      }
+    ],
+    "name": "VotoDuplicado",
+    "type": "error"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "organizador",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "titulo",
+        "type": "string"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint64",
+        "name": "inicio",
+        "type": "uint64"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint64",
+        "name": "fin",
+        "type": "uint64"
+      }
+    ],
+    "name": "ProcesoCreado",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "previousAdminRole",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "newAdminRole",
+        "type": "bytes32"
+      }
+    ],
+    "name": "RoleAdminChanged",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "sender",
+        "type": "address"
+      }
+    ],
+    "name": "RoleGranted",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "sender",
+        "type": "address"
+      }
+    ],
+    "name": "RoleRevoked",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      }
+    ],
+    "name": "VotacionAbierta",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "totalVotos",
+        "type": "uint256"
+      }
+    ],
+    "name": "VotacionCerrada",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "bytes32",
+        "name": "raizVotantes",
+        "type": "bytes32"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "totalElegibles",
+        "type": "uint256"
+      }
+    ],
+    "name": "VotantesAutorizados",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "votante",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "opcion",
+        "type": "uint256"
+      }
+    ],
+    "name": "VotoEmitido",
+    "type": "event"
+  },
+  {
+    "inputs": [],
+    "name": "DEFAULT_ADMIN_ROLE",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "MAX_OPCIONES",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "MIN_OPCIONES",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "ORGANIZADOR_ROLE",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      }
+    ],
+    "name": "abrirVotacion",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "raizVotantes",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "uint256",
+        "name": "totalElegibles",
+        "type": "uint256"
+      }
+    ],
+    "name": "autorizarVotantes",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      }
+    ],
+    "name": "cerrarVotacion",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      }
+    ],
+    "name": "consultarEstado",
+    "outputs": [
+      {
+        "internalType": "enum Votacion.EstadoProceso",
+        "name": "",
+        "type": "uint8"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "titulo",
+        "type": "string"
+      },
+      {
+        "internalType": "string[]",
+        "name": "opciones",
+        "type": "string[]"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "raizVotantes",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "uint256",
+        "name": "totalElegibles",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint64",
+        "name": "inicio",
+        "type": "uint64"
+      },
+      {
+        "internalType": "uint64",
+        "name": "fin",
+        "type": "uint64"
+      }
+    ],
+    "name": "crearProceso",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "opcion",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32[]",
+        "name": "prueba",
+        "type": "bytes32[]"
+      }
+    ],
+    "name": "emitirVoto",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "votante",
+        "type": "address"
+      },
+      {
+        "internalType": "bytes32[]",
+        "name": "prueba",
+        "type": "bytes32[]"
+      }
+    ],
+    "name": "esVotanteElegible",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      }
+    ],
+    "name": "getRoleAdmin",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      }
+    ],
+    "name": "grantRole",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "votante",
+        "type": "address"
+      }
+    ],
+    "name": "haVotado",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      }
+    ],
+    "name": "hasRole",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "votante",
+        "type": "address"
+      }
+    ],
+    "name": "hojaVotante",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      }
+    ],
+    "name": "obtenerOpciones",
+    "outputs": [
+      {
+        "internalType": "string[]",
+        "name": "",
+        "type": "string[]"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      }
+    ],
+    "name": "obtenerProceso",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "string",
+            "name": "titulo",
+            "type": "string"
+          },
+          {
+            "internalType": "address",
+            "name": "organizador",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "raizVotantes",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalElegibles",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint64",
+            "name": "inicio",
+            "type": "uint64"
+          },
+          {
+            "internalType": "uint64",
+            "name": "fin",
+            "type": "uint64"
+          },
+          {
+            "internalType": "enum Votacion.EstadoProceso",
+            "name": "estado",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint256",
+            "name": "totalVotos",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct Votacion.Proceso",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      }
+    ],
+    "name": "obtenerResultados",
+    "outputs": [
+      {
+        "internalType": "string[]",
+        "name": "opciones",
+        "type": "string[]"
+      },
+      {
+        "internalType": "uint256[]",
+        "name": "votos",
+        "type": "uint256[]"
+      },
+      {
+        "internalType": "uint256",
+        "name": "total",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "opcionGanadora",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bool",
+        "name": "empate",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "callerConfirmation",
+        "type": "address"
+      }
+    ],
+    "name": "renounceRole",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes32",
+        "name": "role",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      }
+    ],
+    "name": "revokeRole",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes4",
+        "name": "interfaceId",
+        "type": "bytes4"
+      }
+    ],
+    "name": "supportsInterface",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "totalProcesos",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "procesoId",
+        "type": "uint256"
+      }
+    ],
+    "name": "totalVotos",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  }
+]

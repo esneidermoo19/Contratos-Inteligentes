@@ -1,0 +1,98 @@
+{
+  "generatedBy": "scripts/prepare-remix.js",
+  "compiler": {
+    "compilador": "0.8.28+commit.7893614a",
+    "optimizador": {
+      "enabled": true,
+      "runs": 200
+    },
+    "evmVersion": "cancun"
+  },
+  "network": {
+    "name": "Ethereum Sepolia",
+    "chainId": 11155111
+  },
+  "units": {
+    "temperature": "°C x 100 (int16), e.g. 4.37 °C -> 437",
+    "moisture": "% x 100 (uint16), e.g. 18.75 % -> 1875",
+    "hmf": "mg/kg x 100 (uint32), e.g. 32.4 mg/kg -> 3240",
+    "deltaC13": "permil x 100 (int32), e.g. -25.10 -> -2510",
+    "acidity": "pH x 100 (uint16, 0-1400), e.g. pH 6.35 -> 635",
+    "money": "wei",
+    "documents": "bytes32 reference (e.g. keccak256 of the document)"
+  },
+  "contracts": {
+    "CadenaDeFrio": {
+      "abi": "abi/CadenaDeFrio.json",
+      "remixSource": "remix/CadenaDeFrio.sol",
+      "constructorArguments": [],
+      "roles": {
+        "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "LABORATORIO_ROLE": "0x5c57bb64063879199c0533fd028c4cbdf3ad00d95de437135297e51e923000e8"
+      },
+      "rolesGrantedToDeployer": [
+        "DEFAULT_ADMIN_ROLE",
+        "LABORATORIO_ROLE"
+      ],
+      "runtimeBytecodeBytes": 6658
+    },
+    "Miel": {
+      "abi": "abi/Miel.json",
+      "remixSource": "remix/Miel.sol",
+      "constructorArguments": [],
+      "roles": {
+        "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "COOPERATIVA_ROLE": "0x0cd8845b4b956d27e001c46ea17d2f1776f316e775498d97bb07febb1f183c3a",
+        "LABORATORIO_ROLE": "0x5c57bb64063879199c0533fd028c4cbdf3ad00d95de437135297e51e923000e8"
+      },
+      "rolesGrantedToDeployer": [
+        "DEFAULT_ADMIN_ROLE",
+        "COOPERATIVA_ROLE"
+      ],
+      "runtimeBytecodeBytes": 8269
+    },
+    "Votacion": {
+      "abi": "abi/Votacion.json",
+      "remixSource": "remix/Votacion.sol",
+      "constructorArguments": [],
+      "roles": {
+        "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "ORGANIZADOR_ROLE": "0xb5a8500bfe367dcb5097d7702e43b3d33235d251d19bd314285641aa4a4af0a2"
+      },
+      "rolesGrantedToDeployer": [
+        "DEFAULT_ADMIN_ROLE",
+        "ORGANIZADOR_ROLE"
+      ],
+      "runtimeBytecodeBytes": 7716
+    },
+    "AgroPay": {
+      "abi": "abi/AgroPay.json",
+      "remixSource": "remix/AgroPay.sol",
+      "constructorArguments": [],
+      "roles": {
+        "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "AUDITOR_ROLE": "0x59a1c48e5837ad7a7f3dcedcbe129bf3249ec4fbf651fd4f5e2600ead39fe2f5",
+        "EVALUADOR_ROLE": "0x884bb259f7d9a6db955745b14379ecf16f0e920e0e48cfff5d982b05bbfad830"
+      },
+      "rolesGrantedToDeployer": [
+        "DEFAULT_ADMIN_ROLE",
+        "AUDITOR_ROLE"
+      ],
+      "runtimeBytecodeBytes": 10233
+    },
+    "GovTrust": {
+      "abi": "abi/GovTrust.json",
+      "remixSource": "remix/GovTrust.sol",
+      "constructorArguments": [],
+      "roles": {
+        "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "ENTIDAD_ROLE": "0xb390a29e13677cb353b6480b2a0671fcef8e408f6aaf25ff1c13b0b76122b817"
+      },
+      "rolesGrantedToDeployer": [
+        "DEFAULT_ADMIN_ROLE",
+        "ENTIDAD_ROLE"
+      ],
+      "runtimeBytecodeBytes": 8086
+    }
+  }
+}
