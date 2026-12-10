@@ -46,6 +46,22 @@ npm run demo:local   # terminal 2: run a scenario per contract (valid + forbidde
 
 On Windows PowerShell, if scripts are blocked, use `npm.cmd` / `npx.cmd`.
 
+## Public frontend (`web/`)
+
+Read-only site with one themed "room" per contract (Criolab, La Colmena, La Asamblea, El Mercado, La Obra),
+published at <https://contratos.ttr.lat>. It reads the contracts through a public Sepolia RPC: no wallet,
+no keys, nothing to install. Contract addresses come from `config/sepolia.json` and ABIs from `abi/`.
+
+```bash
+cd web && npm install
+npm run dev          # Sepolia, read-only
+npm run dev:local    # local `npx hardhat node` + `npm run deploy:local`, with transaction forms for testing
+npm run build        # static site in web/dist
+```
+
+Container: `web/Dockerfile` (build context = repository root) serves `web/dist` with nginx on port 80
+(`/salud` health check).
+
 ## Deployment workflow
 
 Local development and public deployment are independent:

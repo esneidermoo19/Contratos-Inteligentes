@@ -1,0 +1,14 @@
+.git
+node_modules
+web/node_modules
+web/dist
+artifacts
+cache
+coverage
+coverage.json
+types
+deployments
+reports
+.env
+.env.*
+*.key
