@@ -6,12 +6,12 @@
     "https://1rpc.io/sepolia"
   ],
   "explorer": "https://sepolia.etherscan.io",
-  "deployer": "",
+  "deployer": "0x99a9f6e3221dCB17EE1053dB7a364913672BC586",
   "contracts": {
-    "CadenaDeFrio": { "address": "", "deploymentTx": "" },
-    "Miel": { "address": "", "deploymentTx": "" },
-    "Votacion": { "address": "", "deploymentTx": "" },
-    "AgroPay": { "address": "", "deploymentTx": "" },
-    "GovTrust": { "address": "", "deploymentTx": "" }
+    "CadenaDeFrio": { "address": "0x560e8Dc024a36Ea4029320f0Ab74aD0BbCE827B4", "deploymentTx": "0x573505cdefeba5a83589c67d098ac2dfcafed96539b44854837314fa7fedf31c" },
+    "Miel": { "address": "0x6509A9Ce9788164763A95a89fB9374CCe216B1De", "deploymentTx": "0xe44c8c93dbea5f91749a83e6290b7dee103d55528f609aa91d803615e158aadf" },
+    "Votacion": { "address": "0xE7Da2Bead2b0d0cBA56d7049137e06869Bd57Ed2", "deploymentTx": "0x8891451e73372ec0f3251313b8cfd9b9c34243630934460ef13c244ea6c9e5d9" },
+    "AgroPay": { "address": "0xE94E31Cae3e11458558bE72030A217FedfFaD7a4", "deploymentTx": "0x4b158c92edfc2bed3ef2634661e4e5eba095f0182e7f92357c328f0426bb7e2c" },
+    "GovTrust": { "address": "0xfb2418Fd2CCBCf7d0b8553860B8Bf8A942d225ad", "deploymentTx": "0xffc7468565e7711b331eb8bc58d81baf77c1e02297dc74b72ef235553b8166a7" }
   }
 }
