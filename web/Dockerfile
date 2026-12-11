@@ -7,6 +7,10 @@ COPY config ./config
 COPY web/package.json web/package-lock.json ./web/
 RUN cd web && npm ci --no-audit --no-fund
 COPY web ./web
+# 1 = show "Conectar MetaMask" and the transaction forms (Sepolia only); 0 = read-only site.
+# Permissions are enforced by the contracts' roles, not by the UI.
+ARG VITE_ACCIONES=1
+ENV VITE_ACCIONES=$VITE_ACCIONES
 RUN cd web && npm run build
 
 FROM nginx:1.27-alpine

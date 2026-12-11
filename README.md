@@ -48,13 +48,17 @@ On Windows PowerShell, if scripts are blocked, use `npm.cmd` / `npx.cmd`.
 
 ## Public frontend (`web/`)
 
-Read-only site with one themed "room" per contract (Criolab, La Colmena, La Asamblea, El Mercado, La Obra),
-published at <https://contratos.ttr.lat>. It reads the contracts through a public Sepolia RPC: no wallet,
-no keys, nothing to install. Contract addresses come from `config/sepolia.json` and ABIs from `abi/`.
+Site with one themed "room" per contract (Criolab, La Colmena, La Asamblea, El Mercado, La Obra),
+published at <https://contratos.ttr.lat>. Without a wallet it reads the contracts through a public Sepolia RPC
+(nothing to install). Visitors with MetaMask on Sepolia can also "Conectar MetaMask" and send the transactions
+their account's roles allow; the contracts enforce the permissions and every transaction re-checks the chainId
+(11155111), so nothing can be sent to Mainnet. The container build enables this with `VITE_ACCIONES=1`
+(build arg in `web/Dockerfile`; pass `--build-arg VITE_ACCIONES=0` for a read-only build).
+Contract addresses come from `config/sepolia.json` and ABIs from `abi/`.
 
 ```bash
 cd web && npm install
-npm run dev          # Sepolia, read-only
+npm run dev          # Sepolia, read-only (VITE_ACCIONES=1 npm run dev adds MetaMask + forms)
 npm run dev:local    # local `npx hardhat node` + `npm run deploy:local`, with transaction forms for testing
 npm run build        # static site in web/dist
 ```
