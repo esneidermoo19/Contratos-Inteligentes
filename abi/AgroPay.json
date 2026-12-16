@@ -97,6 +97,22 @@
         "type": "uint256"
       },
       {
+        "internalType": "address",
+        "name": "cuenta",
+        "type": "address"
+      }
+    ],
+    "name": "EvaluadorConConflicto",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      },
+      {
         "internalType": "uint256",
         "name": "requerido",
         "type": "uint256"
@@ -213,6 +229,22 @@
     "type": "error"
   },
   {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint64",
+        "name": "venceEn",
+        "type": "uint64"
+      }
+    ],
+    "name": "PlazoConfirmacionVigente",
+    "type": "error"
+  },
+  {
     "inputs": [],
     "name": "PrecioInvalido",
     "type": "error"
@@ -305,6 +337,25 @@
       }
     ],
     "name": "CompradorReembolsado",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "transaccionId",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint64",
+        "name": "plazoVencidoEn",
+        "type": "uint64"
+      }
+    ],
+    "name": "ConfirmacionTacita",
     "type": "event"
   },
   {
@@ -666,6 +717,19 @@
         "internalType": "uint16",
         "name": "",
         "type": "uint16"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "PLAZO_CONFIRMACION",
+    "outputs": [
+      {
+        "internalType": "uint64",
+        "name": "",
+        "type": "uint64"
       }
     ],
     "stateMutability": "view",

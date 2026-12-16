@@ -93,7 +93,7 @@ Notation: `function` → `Error` raised when the rule is violated.
 | D-VO-1 **[D]** | Identity = wallet address (pseudonymous). The organizer verifies people off-chain and builds a Merkle tree of their addresses (leaf `keccak256(bytes.concat(keccak256(abi.encode(addr))))`). |
 | D-VO-2 **[D]** | The voter group can be replaced only before opening; it is frozen once open. |
 | D-VO-3 **[D]** | The organizer can close only after `fin` → `PeriodoNoFinalizado` (prevents closing early to protect a partial result). |
-| D-VO-4 **[D]** | Official results only after closing → `ResultadosNoDisponibles`. Votes are public transactions, so partial counts can be rebuilt from events; this is documented. |
+| D-VO-4 **[D]** | Official results only after closing, or once the period has ended if the organizer never closes it (no vote can be cast after `fin`, so the count is final) → otherwise `ResultadosNoDisponibles`. A missing or revoked organizer cannot hide the results. Votes are public transactions, so partial counts can be rebuilt from events; this is documented. |
 | D-VO-5 | 2 to 20 non-empty options (upper bound keeps loops gas-bounded). |
 | D-VO-6 | Tie → `empate = true`, `opcionGanadora` = lowest index among the tied options. |
 | D-VO-7 | `totalElegibles` is informational (declared by the organizer, not verified). |
@@ -108,7 +108,7 @@ Notation: `function` → `Error` raised when the rule is violated.
 |---|---|---|
 | AP-1 | A purchase/sale transaction is registered | `crearTransaccion` (buyer) for a batch registered with `registrarLote` (producer) |
 | AP-2 | Temperature and acidity data are received | `enviarResultados` (authorized oracle) |
-| AP-3 | Payment only when the evaluator's assessment approves | `liberarPago` only from `Confirmada`, reachable only after `emitirDictamen(true)` |
+| AP-3 | Payment only when the evaluator's assessment approves | `liberarPago` only from `Confirmada`, or from `Aprobada` once `PLAZO_CONFIRMACION` has passed; both reachable only after `emitirDictamen(true)` |
 | AP-4 | A batch cannot be paid more than once | one transaction per batch (`LoteYaComprometido`), `Pagada` is final (`EstadoInvalido`) |
 | AP-5 | A rejected transaction cannot release payment | `liberarPago` → `TransaccionRechazada` |
 | AP-6 | No invented thresholds; the oracle decides | the contract stores the data and the oracle's boolean decision; no temperature/acidity limit in code |
@@ -127,6 +127,8 @@ Notation: `function` → `Error` raised when the rule is violated.
 | D-AP-7 | Only the oracle that submitted the data can assess it, and only while still authorized. |
 | D-AP-8 | No deposits after `Pagada`, `Rechazada` or `Reembolsada` (funds could not be recovered). |
 | D-AP-9 | A producer cannot buy its own batch (`CompradorEsProductor`); price must be > 0. |
+| D-AP-10 **[D]** | Tacit acceptance: if the buyer does not confirm within `PLAZO_CONFIRMACION` (7 days) after an approving assessment, the producer can withdraw the payment anyway (`PlazoConfirmacionVigente` before that, `ConfirmacionTacita` event). Otherwise a buyer could keep the deposit, and the producer's goods, locked forever. |
+| D-AP-11 **[D]** | The buyer and the producer of a transaction can never be its oracle, even if they hold `EVALUADOR_ROLE` (`EvaluadorConConflicto`). |
 
 ---
 

@@ -29,7 +29,7 @@ npm install
 | Generate Remix files + ABIs and prove they match the tested bytecode | `npm run remix:prepare` |
 | Read-only check of the Sepolia deployment (after filling `config/sepolia.json`) | `npm run sepolia:check` |
 
-Expected result of `npm test`: `213 passing`.
+Expected result of `npm test`: `220 passing`.
 
 ## 3. How the tests are organized
 

@@ -29,6 +29,8 @@ import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol
  * Lifecycle (estado)
  *  Creada --enviarResultados--> ResultadosRecibidos --emitirDictamen--> Aprobada --aprobarTransaccion--> Confirmada --liberarPago--> Pagada
  *                                                                   \-> Rechazada --reembolsarComprador--> Reembolsada
+ *  If the buyer does not confirm within PLAZO_CONFIRMACION after an approving assessment, the
+ *  producer can call liberarPago directly from Aprobada (tacit acceptance).
  *  The deposit (exact price) can be made by the buyer at any point before a final state, but
  *  never after rejection. Release requires the deposit.
  *
@@ -40,6 +42,11 @@ contract AgroPay is AccessControl, ReentrancyGuard {
     // ------------------------------------------------------------------ Roles
     bytes32 public constant AUDITOR_ROLE = keccak256("AUDITOR_ROLE");
     bytes32 public constant EVALUADOR_ROLE = keccak256("EVALUADOR_ROLE");
+
+    /// @notice Time the buyer has, after an approving assessment, to confirm the transaction. Once it
+    ///         passes without confirmation the oracle's approval counts as tacit acceptance and the
+    ///         producer can withdraw the payment, so the buyer cannot keep the deposit locked forever.
+    uint64 public constant PLAZO_CONFIRMACION = 7 days;
 
     /// @notice Physical upper bound of the pH scale, x100 (input validation only, not a quality threshold).
     uint16 public constant PH_MAXIMO_ESCALA = 1400;
@@ -124,6 +131,7 @@ contract AgroPay is AccessControl, ReentrancyGuard {
     event TransaccionAprobada(uint256 indexed transaccionId, address indexed comprador);
     event FondosDepositados(uint256 indexed transaccionId, address indexed comprador, uint256 monto);
     event PagoLiberado(uint256 indexed transaccionId, address indexed productor, uint256 monto);
+    event ConfirmacionTacita(uint256 indexed transaccionId, uint64 plazoVencidoEn);
     event CompradorReembolsado(uint256 indexed transaccionId, address indexed comprador, uint256 monto);
 
     // ----------------------------------------------------------------- Errors
@@ -139,6 +147,8 @@ contract AgroPay is AccessControl, ReentrancyGuard {
     error NoEsComprador(uint256 transaccionId, address cuenta);
     error NoEsProductor(uint256 transaccionId, address cuenta);
     error NoEsEvaluadorDeLaTransaccion(uint256 transaccionId, address cuenta);
+    error EvaluadorConConflicto(uint256 transaccionId, address cuenta);
+    error PlazoConfirmacionVigente(uint256 transaccionId, uint64 venceEn);
     error AcidezFueraDeEscala(uint16 acidez);
     error MontoIncorrecto(uint256 esperado, uint256 recibido);
     error DepositoDuplicado(uint256 transaccionId);
@@ -214,13 +224,21 @@ contract AgroPay is AccessControl, ReentrancyGuard {
 
     /**
      * @notice The producer withdraws the payment of a confirmed transaction (pull payment).
-     *         Requires an approved assessment, buyer confirmation and the full deposit.
+     *         Requires an approved assessment, the full deposit and either the buyer's confirmation
+     *         or the end of PLAZO_CONFIRMACION without it (tacit acceptance).
      */
     function liberarPago(uint256 transaccionId) external nonReentrant transaccionExiste(transaccionId) {
         Transaccion storage t = _transacciones[transaccionId];
         if (msg.sender != t.productor) revert NoEsProductor(transaccionId, msg.sender);
         if (t.estado == EstadoTransaccion.Rechazada) revert TransaccionRechazada(transaccionId);
-        if (t.estado != EstadoTransaccion.Confirmada) revert EstadoInvalido(transaccionId, t.estado);
+        bool tacita = false;
+        if (t.estado == EstadoTransaccion.Aprobada) {
+            uint64 venceEn = _evaluaciones[transaccionId].dictamenEn + PLAZO_CONFIRMACION;
+            if (block.timestamp <= venceEn) revert PlazoConfirmacionVigente(transaccionId, venceEn);
+            tacita = true;
+        } else if (t.estado != EstadoTransaccion.Confirmada) {
+            revert EstadoInvalido(transaccionId, t.estado);
+        }
         if (t.depositado < t.precio) revert FondosInsuficientes(transaccionId, t.precio, t.depositado);
 
         uint256 monto = t.precio;
@@ -228,6 +246,7 @@ contract AgroPay is AccessControl, ReentrancyGuard {
         t.depositado = 0;
         t.estado = EstadoTransaccion.Pagada;
         totalEnCustodia -= monto;
+        if (tacita) emit ConfirmacionTacita(transaccionId, _evaluaciones[transaccionId].dictamenEn + PLAZO_CONFIRMACION);
         _registrarMovimiento(transaccionId, TipoMovimiento.Pago, address(this), t.productor, monto);
         emit PagoLiberado(transaccionId, t.productor, monto);
 
@@ -323,7 +342,8 @@ contract AgroPay is AccessControl, ReentrancyGuard {
 
     /**
      * @notice An authorized oracle submits the batch's temperature and acidity data. Only once
-     *         per transaction; the submitting oracle is bound to the transaction.
+     *         per transaction; the submitting oracle is bound to the transaction. The buyer and the
+     *         producer of the transaction can never evaluate it, even if they hold EVALUADOR_ROLE.
      * @param temperatura       °C x 100.
      * @param acidez            pH x 100 (0 - 1400).
      * @param referenciaInforme Reference to the detailed off-chain report.
@@ -335,6 +355,7 @@ contract AgroPay is AccessControl, ReentrancyGuard {
     {
         Transaccion storage t = _transacciones[transaccionId];
         if (t.estado != EstadoTransaccion.Creada) revert EstadoInvalido(transaccionId, t.estado);
+        if (msg.sender == t.comprador || msg.sender == t.productor) revert EvaluadorConConflicto(transaccionId, msg.sender);
         if (acidez > PH_MAXIMO_ESCALA) revert AcidezFueraDeEscala(acidez);
 
         t.evaluador = msg.sender;

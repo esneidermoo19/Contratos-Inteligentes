@@ -1,6 +1,9 @@
-# Command: npx hardhat test mocha --coverage   (2026-12-09T20:26:35Z)
-      ✔ all three parameters failing -> Rechazado
-  213 passing (2s)
+# Command: npx hardhat test mocha --coverage   (2026-12-16T16:57:56Z)
+
+  220 passing (2s)
+
+Saved html report to /home/user/Contratos-Inteligentes/coverage/html
+╔═══════════════════════════════════════════════════════════════════════════════╗
 ║                                Coverage Report                                ║
 ╚═══════════════════════════════════════════════════════════════════════════════╝
 ╔═══════════════════════════════════════════════════════════════════════════════╗
@@ -8,13 +11,13 @@
 ╟──────────────────────────────────────┬────────┬─────────────┬─────────────────╢
 ║ File Path                            │ Line % │ Statement % │ Uncovered Lines ║
 ╟──────────────────────────────────────┼────────┼─────────────┼─────────────────╢
-║ contracts\AgroPay.sol                │ 100.00 │ 100.00      │ -               ║
-║ contracts\CadenaDeFrio.sol           │ 100.00 │ 100.00      │ -               ║
-║ contracts\GovTrust.sol               │ 100.00 │ 100.00      │ -               ║
-║ contracts\Miel.sol                   │ 100.00 │ 100.00      │ -               ║
-║ contracts\Votacion.sol               │ 100.00 │ 100.00      │ -               ║
-║ contracts\mocks\AgroPayAtacante.sol  │ 100.00 │ 100.00      │ -               ║
-║ contracts\mocks\GovTrustAtacante.sol │ 100.00 │ 100.00      │ -               ║
+║ contracts/AgroPay.sol                │ 100.00 │ 100.00      │ -               ║
+║ contracts/CadenaDeFrio.sol           │ 100.00 │ 100.00      │ -               ║
+║ contracts/GovTrust.sol               │ 100.00 │ 100.00      │ -               ║
+║ contracts/Miel.sol                   │ 100.00 │ 100.00      │ -               ║
+║ contracts/Votacion.sol               │ 100.00 │ 100.00      │ -               ║
+║ contracts/mocks/AgroPayAtacante.sol  │ 100.00 │ 100.00      │ -               ║
+║ contracts/mocks/GovTrustAtacante.sol │ 100.00 │ 100.00      │ -               ║
 ╟──────────────────────────────────────┼────────┼─────────────┼─────────────────╢
 ║ Total                                │ 100.00 │ 100.00      │                 ║
 ╚══════════════════════════════════════╧════════╧═════════════╧═════════════════╝

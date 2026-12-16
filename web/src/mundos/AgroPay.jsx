@@ -52,8 +52,10 @@ export default function AgroPay() {
     if (!vivo || !elegido) return null;
     const c = await leer(C);
     const t = (await c.obtenerTransaccion(elegido)).toObject();
-    const [lote, ev, pagos] = await Promise.all([c.obtenerLote(t.loteId), c.obtenerEvaluacion(elegido), c.obtenerHistorialPagos(elegido)]);
-    return { t, lote: lote.toObject(), ev: ev.toObject(), pagos: pagos.map((p) => p.toObject()) };
+    const [lote, ev, pagos, bloque] = await Promise.all([c.obtenerLote(t.loteId), c.obtenerEvaluacion(elegido), c.obtenerHistorialPagos(elegido), c.runner.provider.getBlock("latest")]);
+    // Older deployments have no confirmation period (no tacit acceptance): treat it as absent.
+    const plazo = await c.PLAZO_CONFIRMACION().catch(() => null);
+    return { t, lote: lote.toObject(), ev: ev.toObject(), pagos: pagos.map((p) => p.toObject()), plazo, ahora: BigInt(bloque.timestamp) };
   }, [elegido]);
 
   const D = detalle.datos;
@@ -63,6 +65,9 @@ export default function AgroPay() {
   const esProductor = D && yo(D.t.productor);
   const esEvaluador = D && yo(D.t.evaluador);
   const lotesLibres = (lista.datos?.lotes ?? []).filter((l) => l.transaccionId === 0n);
+  // Tacit acceptance: the buyer's confirmation period after an approving assessment.
+  const venceConfirmacion = D && D.plazo !== null && est === 3 ? D.ev.dictamenEn + D.plazo : null;
+  const plazoVencido = venceConfirmacion !== null && D.ahora > venceConfirmacion;
   const paso = est === 1 ? 0 : est === 2 ? 1 : est === 3 || est === 4 ? 2 : est === 5 ? 3 : 4;
 
   return (
@@ -169,7 +174,7 @@ export default function AgroPay() {
                       construir={() => [[elegido], { value: D.t.precio }]} />
                     <Accion titulo="Enviar evaluación" contrato={C} metodo="enviarResultados"
                       descripcion="Quien envía los datos queda como evaluador del trato."
-                      bloqueo={!roles?.EVALUADOR_ROLE ? "Requiere EVALUADOR_ROLE (lo otorga el auditor)." : est !== 1 ? "Solo para tratos sin evaluar." : null}
+                      bloqueo={!roles?.EVALUADOR_ROLE ? "Requiere EVALUADOR_ROLE (lo otorga el auditor)." : esComprador || esProductor ? "El comprador o el productor no pueden evaluar su propio trato." : est !== 1 ? "Solo para tratos sin evaluar." : null}
                       campos={[
                         { nombre: "t", etiqueta: "Temperatura (°C)", tipo: "number", paso: "0.01", ayuda: "18.5" },
                         { nombre: "a", etiqueta: "Acidez (pH)", tipo: "number", paso: "0.01", ayuda: "6.35" },
@@ -185,10 +190,12 @@ export default function AgroPay() {
                       ]}
                       construir={(v) => [[elegido, v.a === "si", ref(v.m)]]} />
                     <Accion titulo="Confirmar el trato" contrato={C} metodo="aprobarTransaccion"
+                      descripcion={venceConfirmacion !== null ? `Si no confirmas antes del ${fecha(venceConfirmacion)}, la aprobación del oráculo cuenta como aceptación y el productor podrá cobrar.` : undefined}
                       bloqueo={!esComprador ? "Solo el comprador." : est !== 3 ? "Solo después de que el oráculo apruebe." : null}
                       construir={() => [[elegido]]} />
                     <Accion titulo="Cobrar" contrato={C} metodo="liberarPago" boton="Abrir la bolsa y cobrar"
-                      bloqueo={!esProductor ? "Solo el productor." : est !== 5 ? "Solo con el trato confirmado por el comprador." : null}
+                      descripcion={venceConfirmacion !== null && !plazoVencido ? `Sin confirmación del comprador podrás cobrar después del ${fecha(venceConfirmacion)}` : undefined}
+                      bloqueo={!esProductor ? "Solo el productor." : est === 5 || plazoVencido ? null : venceConfirmacion !== null ? `Espera la confirmación del comprador o el fin de su plazo (${fecha(venceConfirmacion)}).` : "Solo con el trato confirmado por el comprador."}
                       construir={() => [[elegido]]} />
                     <Accion titulo="Recuperar depósito" peligro contrato={C} metodo="reembolsarComprador"
                       bloqueo={!esComprador ? "Solo el comprador." : est !== 4 ? "Solo si el oráculo rechazó." : D.t.depositado === 0n ? "No hay depósito." : null}

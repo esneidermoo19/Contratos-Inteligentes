@@ -1,12 +1,12 @@
-# Command: npx hardhat test mocha   (2026-12-09T20:26:17Z)
-# Node v24.16.0, Hardhat 3.25.0, solc 0.8.28
+# Command: npx hardhat test mocha   (2026-12-16T16:57:45Z)
+# Node v22.23.5, Hardhat 3.25.0, solc 0.8.28
 No contracts to compile
 
 Running Mocha tests
 
 
   AgroPay
-    ✔ escrow invariant: totalEnCustodia always equals the contract balance (76ms)
+    ✔ escrow invariant: totalEnCustodia always equals the contract balance (48ms)
     Deployment
       ✔ deployer is admin and auditor; auditor administers evaluators
       ✔ rejects plain ETH transfers (no receive/fallback)
@@ -30,6 +30,7 @@ Running Mocha tests
       ✔ an authorized oracle submits temperature and acidity data
       ✔ accepts negative temperatures and the pH scale limits (0 and 14.00); rejects pH > 14
       ✔ non-evaluators cannot submit data
+      ✔ the buyer and the producer can never evaluate their own transaction, even with EVALUADOR_ROLE
       ✔ data can only be submitted once
       ✔ approved assessment moves the transaction to Aprobada
       ✔ rejected assessment moves the transaction to Rechazada
@@ -44,7 +45,11 @@ Running Mocha tests
       ✔ approved assessment: the producer receives exactly the price
       ✔ rejected assessment: payment can never be released
       ✔ payment attempt without an assessment is rejected
-      ✔ payment attempt with approved assessment but without buyer approval is rejected
+      ✔ payment attempt with approved assessment but without buyer approval is rejected while the confirmation period runs
+      ✔ tacit acceptance: once the confirmation period ends without confirmation, the producer can withdraw
+      ✔ tacit acceptance still requires the full deposit and only the producer
+      ✔ the buyer can still confirm after the period, and an explicit confirmation emits no tacit event
+      ✔ a rejected transaction is never paid, however much time passes
       ✔ insufficient balance: confirmed but never funded
       ✔ duplicate payment attempt is rejected
       ✔ only the producer can release (no unauthorized transfers)
@@ -263,6 +268,8 @@ Running Mocha tests
       ✔ cannot close twice or close a process that was never opened
     obtenerResultados
       ✔ results are not available before closing
+      ✔ results are available once the period ends even if the organizer never closes the process
+      ✔ results stay available after the organizer loses its role and can no longer close
       ✔ an observer reads correct counts and the winning option after closing
       ✔ reports a tie
       ✔ a process with no votes reports zero counts and a tie
@@ -273,6 +280,6 @@ Running Mocha tests
       ✔ unknown process: state NoExiste, queries revert
 
 
-  213 passing (1s)
+  220 passing (2s)
 
 

@@ -63,7 +63,7 @@ Local development and public deployment are deliberately separated:
 
 ```
 LOCAL (Hardhat, no keys, chainId 31337)          PUBLIC (manual, Ethereum Sepolia 11155111)
-contracts/*.sol → compile → 213 tests            remix/*.sol → Remix IDE → MetaMask → Sepolia
+contracts/*.sol → compile → 220 tests            remix/*.sol → Remix IDE → MetaMask → Sepolia
              └── npm run remix:prepare ──────────────┘                                  │
                  (flatten, export ABI, prove same bytecode as tested)                   │
 config/sepolia.json ◄────────── deployed addresses (public) ────────────────────────────┘
@@ -143,6 +143,7 @@ stateDiagram-v2
   Abierto --> Abierto: emitirVoto (inicio <= now <= fin)
   Abierto --> Cerrado: cerrarVotacion (now > fin)
   Cerrado --> [*]
+  note right of Abierto: results readable once now > fin, closed or not
 ```
 
 ### AgroPay – transaction
@@ -153,6 +154,7 @@ stateDiagram-v2
   ResultadosRecibidos --> Aprobada: emitirDictamen(true)
   ResultadosRecibidos --> Rechazada: emitirDictamen(false)
   Aprobada --> Confirmada: aprobarTransaccion (buyer)
+  Aprobada --> Pagada: liberarPago after PLAZO_CONFIRMACION (tacit acceptance)
   Confirmada --> Pagada: liberarPago (needs full deposit)
   Rechazada --> Reembolsada: reembolsarComprador (needs deposit)
   Pagada --> [*]

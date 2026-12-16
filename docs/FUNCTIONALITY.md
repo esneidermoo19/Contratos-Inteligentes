@@ -139,7 +139,7 @@ and end times (Unix seconds); for each vote: option index and proof.
 2. Only members of the group can vote, once per process. The same wallet may vote in other processes.
 3. The voter group can be changed only before opening.
 4. The organizer can close the process only after the end time.
-5. Official results are available after closing.
+5. Official results are available after closing, or as soon as the period ends if the organizer never closes it.
 
 **Functions.**
 | Function | Who | What it does |
@@ -156,7 +156,7 @@ and end times (Unix seconds); for each vote: option index and proof.
 
 **When a rule is violated.** Not in the group → `VotanteNoAutorizado`. Second vote → `VotoDuplicado`.
 Outside the period → `FueraDelPeriodo`. Closed or not yet open → `EstadoInvalido`. Closing early →
-`PeriodoNoFinalizado`. Results before closing → `ResultadosNoDisponibles`. Wrong option →
+`PeriodoNoFinalizado`. Results before closing and before the period ends → `ResultadosNoDisponibles`. Wrong option →
 `OpcionInexistente`.
 
 **Off-chain.** Identity verification of each person and the list of eligible addresses (only the root is
@@ -194,7 +194,7 @@ is rejected.
 2. The buyer deposits exactly the agreed price, once.
 3. The contract has no temperature or acidity limits: the exercise gives none, so the authorized
    oracle decides.
-4. Payment requires: oracle approval → buyer confirmation → full deposit. Then only the producer can
+4. Payment requires: oracle approval → buyer confirmation (or 7 days without it: tacit acceptance) → full deposit. Then only the producer can
    withdraw it, once.
 5. A rejected transaction never releases payment; the buyer can withdraw the deposit.
 
@@ -208,13 +208,13 @@ is rejected.
 | `enviarResultados(transaccionId, temperatura, acidez, referencia)` | oracle | Sends the batch data |
 | `emitirDictamen(transaccionId, aprobado, motivo)` | the same oracle | Final approve / reject |
 | `aprobarTransaccion(transaccionId)` | buyer | Confirms after approval |
-| `liberarPago(transaccionId)` | producer | Withdraws the payment |
+| `liberarPago(transaccionId)` | producer | Withdraws the payment (after confirmation, or after `PLAZO_CONFIRMACION` without it) |
 | `reembolsarComprador(transaccionId)` | buyer | Withdraws the deposit after rejection |
 | `consultarEstado`, `obtenerTransaccion`, `obtenerEvaluacion`, `obtenerLote` | anyone | State 0–7 (Inexistente, Creada, ResultadosRecibidos, Aprobada, Rechazada, Confirmada, Pagada, Reembolsada) and details |
 | `obtenerHistorialPagos(id)`, `obtenerMovimientos(desde, cantidad)`, `totalMovimientos`, `totalEnCustodia` | anyone (auditor) | Deposits, payments and refunds |
 
 **When a rule is violated.** Payment of a rejected transaction → `TransaccionRechazada`. Payment without
-assessment or confirmation → `EstadoInvalido`. No deposit → `FondosInsuficientes`. Second payment →
+assessment → `EstadoInvalido`; approved but not confirmed and within the 7-day period → `PlazoConfirmacionVigente`. Buyer or producer submitting the evaluation → `EvaluadorConConflicto`. No deposit → `FondosInsuficientes`. Second payment →
 `EstadoInvalido`. Wrong deposit amount → `MontoIncorrecto`. Second deposit → `DepositoDuplicado`.
 Batch already sold → `LoteYaComprometido`. Someone else tries to collect → `NoEsProductor`.
 

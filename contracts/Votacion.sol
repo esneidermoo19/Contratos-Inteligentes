@@ -269,7 +269,10 @@ contract Votacion is AccessControl {
     }
 
     /**
-     * @notice Official results, available only once the process is closed.
+     * @notice Official results, available once the process is closed or, if the organizer never
+     *         closes it, as soon as the voting period has ended (no vote can be cast after `fin`,
+     *         so the counts are already final). This way a missing or revoked organizer can never
+     *         keep the results hidden.
      * @return opciones      Option labels.
      * @return votos         Votes per option (same order as `opciones`).
      * @return total         Total votes cast.
@@ -283,7 +286,8 @@ contract Votacion is AccessControl {
         returns (string[] memory opciones, uint256[] memory votos, uint256 total, uint256 opcionGanadora, bool empate)
     {
         Proceso storage p = _procesos[procesoId];
-        if (p.estado != EstadoProceso.Cerrado) revert ResultadosNoDisponibles(procesoId);
+        bool periodoTerminado = p.estado == EstadoProceso.Abierto && block.timestamp > p.fin;
+        if (p.estado != EstadoProceso.Cerrado && !periodoTerminado) revert ResultadosNoDisponibles(procesoId);
 
         opciones = _opciones[procesoId];
         votos = new uint256[](opciones.length);
