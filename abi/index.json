@@ -63,7 +63,7 @@
         "DEFAULT_ADMIN_ROLE",
         "ORGANIZADOR_ROLE"
       ],
-      "runtimeBytecodeBytes": 7716
+      "runtimeBytecodeBytes": 7799
     },
     "AgroPay": {
       "abi": "abi/AgroPay.json",
@@ -78,7 +78,7 @@
         "DEFAULT_ADMIN_ROLE",
         "AUDITOR_ROLE"
       ],
-      "runtimeBytecodeBytes": 10233
+      "runtimeBytecodeBytes": 10642
     },
     "GovTrust": {
       "abi": "abi/GovTrust.json",

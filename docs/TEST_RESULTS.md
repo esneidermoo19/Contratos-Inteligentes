@@ -1,6 +1,6 @@
 # Test Results Report (Phase 4 – Validation)
 
-All results below were produced by commands actually executed on 2026-12-09 in this workspace.
+All results below were produced by commands actually executed on 2026-12-09 in this workspace; the test counts, coverage and audit were re-run on 2026-12-16 after the AgroPay/Votacion fixes (see section 3).
 The raw, unedited outputs are kept in [`reports/`](../reports):
 
 | File | Content |
@@ -31,16 +31,16 @@ The HTML coverage report is generated in `coverage/html/index.html` (git-ignored
 
 ## 3. Automated tests
 
-**213 passing, 0 failing, 0 pending** (`npx hardhat test mocha`, ~1 s).
+**220 passing, 0 failing, 0 pending** (`npx hardhat test mocha`, ~1 s).
 
 | Contract | Tests | Success | Rejection | Boundary | Permission | Duplicate | State transition | Transfers / reentrancy |
 |---|---:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | CadenaDeFrio | 53 | ✔ | ✔ | ✔ 1.99 / 2.00 / 8.00 / 8.01 °C, 9 °C, 1 °C, −1.5 °C | ✔ | ✔ | ✔ | n/a (no funds) |
 | Miel | 43 | ✔ | ✔ | ✔ 20.00/20.01 %, 40.00/40.01 mg/kg, −24.50/−24.49 ‰ | ✔ | ✔ | ✔ | n/a (no funds) |
-| Votacion | 34 | ✔ | ✔ | ✔ vote at `inicio`, at `fin`, at `fin+1`; close at `fin` / after | ✔ | ✔ | ✔ | n/a (no funds) |
-| AgroPay | 46 | ✔ | ✔ | ✔ exact price ±1 wei, pH 14.00/14.01 | ✔ | ✔ | ✔ | ✔ balances, reentrancy, rejecting receiver |
+| Votacion | 36 | ✔ | ✔ | ✔ vote at `inicio`, at `fin`, at `fin+1`; close at `fin` / after | ✔ | ✔ | ✔ | n/a (no funds) |
+| AgroPay | 51 | ✔ | ✔ | ✔ exact price ±1 wei, pH 14.00/14.01 | ✔ | ✔ | ✔ | ✔ balances, reentrancy, rejecting receiver |
 | GovTrust | 37 | ✔ | ✔ | ✔ payment = exact balance, balance − 1 ETH | ✔ | ✔ | ✔ | ✔ balances, reentrancy, rejecting receiver |
-| **Total** | **213** | | | | | | | |
+| **Total** | **220** | | | | | | | |
 
 ### Required scenarios from the exercise
 
@@ -171,9 +171,10 @@ node to confirm it is repeatable; the second run also finished without unexpecte
 ## 8. Dependency audit
 
 * `npm audit --omit=dev` (runtime dependency `@openzeppelin/contracts`): **0 vulnerabilities**.
-* `npm audit` including dev tooling: 25 (9 moderate, 16 high) in packages used only by Hardhat
-  and the test-only Merkle library (`glob`, `minimatch`, `ws`, `zod`, `uuid`). No upstream fix is
-  available; none of them is part of the deployed bytecode.
+* `npm audit` including dev tooling (re-run 2026-12-16): 25 (8 moderate, 17 high) in packages used only
+  by Hardhat and the test-only Merkle library (`glob`, `minimatch`, `ws`, `zod`, `uuid`). No upstream fix is
+  available; none of them is part of the deployed bytecode. The `tmp` advisory (reached through `solc`)
+  is fixed with an npm `overrides` entry (`tmp` ^0.2.7), which keeps the pinned `solc` 0.8.28.
 
 ## 9. Issues found during development and validation
 

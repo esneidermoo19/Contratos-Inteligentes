@@ -2,7 +2,7 @@ import { expect } from "chai";
 import { network } from "hardhat";
 
 const { ethers, networkHelpers } = await network.create();
-const { loadFixture } = networkHelpers;
+const { loadFixture, time } = networkHelpers;
 
 // Mirrors AgroPay.EstadoTransaccion
 const Estado = {
@@ -268,6 +268,17 @@ describe("AgroPay", function () {
       }
     });
 
+    it("the buyer and the producer can never evaluate their own transaction, even with EVALUADOR_ROLE", async function () {
+      const { agro, comprador, productor } = await loadFixture(transaccionCreada);
+      for (const cuenta of [comprador, productor]) {
+        await agro.autorizarEvaluador(cuenta.address);
+        await expect(agro.connect(cuenta).enviarResultados(1, TEMP, PH, INFORME))
+          .to.be.revertedWithCustomError(agro, "EvaluadorConConflicto")
+          .withArgs(1n, cuenta.address);
+      }
+      expect(await agro.consultarEstado(1)).to.equal(Estado.Creada);
+    });
+
     it("data can only be submitted once", async function () {
       const { agro, evaluador, evaluador2 } = await loadFixture(transaccionCreada);
       await agro.autorizarEvaluador(evaluador2.address);
@@ -398,11 +409,56 @@ describe("AgroPay", function () {
         .withArgs(1n, Estado.ResultadosRecibidos);
     });
 
-    it("payment attempt with approved assessment but without buyer approval is rejected", async function () {
+    it("payment attempt with approved assessment but without buyer approval is rejected while the confirmation period runs", async function () {
       const { agro, productor } = await loadFixture(transaccionAprobada);
+      const venceEn = (await agro.obtenerEvaluacion(1)).dictamenEn + (await agro.PLAZO_CONFIRMACION());
       await expect(agro.connect(productor).liberarPago(1))
-        .to.be.revertedWithCustomError(agro, "EstadoInvalido")
-        .withArgs(1n, Estado.Aprobada);
+        .to.be.revertedWithCustomError(agro, "PlazoConfirmacionVigente")
+        .withArgs(1n, venceEn);
+      await time.increaseTo(venceEn - 1n); // next block is exactly venceEn: still within the period
+      await expect(agro.connect(productor).liberarPago(1))
+        .to.be.revertedWithCustomError(agro, "PlazoConfirmacionVigente")
+        .withArgs(1n, venceEn);
+    });
+
+    it("tacit acceptance: once the confirmation period ends without confirmation, the producer can withdraw", async function () {
+      const { agro, productor } = await loadFixture(transaccionAprobada);
+      expect(await agro.PLAZO_CONFIRMACION()).to.equal(7n * 24n * 3600n);
+      const venceEn = (await agro.obtenerEvaluacion(1)).dictamenEn + (await agro.PLAZO_CONFIRMACION());
+      await time.increaseTo(venceEn);
+      const tx = agro.connect(productor).liberarPago(1);
+      await expect(tx).to.emit(agro, "ConfirmacionTacita").withArgs(1n, venceEn);
+      await expect(tx).to.emit(agro, "PagoLiberado").withArgs(1n, productor.address, PRECIO);
+      await expect(tx).to.changeEtherBalances(ethers, [agro, productor], [-PRECIO, PRECIO]);
+      expect(await agro.consultarEstado(1)).to.equal(Estado.Pagada);
+      expect(await agro.totalEnCustodia()).to.equal(0n);
+    });
+
+    it("tacit acceptance still requires the full deposit and only the producer", async function () {
+      const ctx = await loadFixture(transaccionCreada);
+      await evaluar(ctx, true); // approved, never funded
+      await time.increase(8 * 24 * 3600);
+      await expect(ctx.agro.connect(ctx.extrano).liberarPago(1))
+        .to.be.revertedWithCustomError(ctx.agro, "NoEsProductor")
+        .withArgs(1n, ctx.extrano.address);
+      await expect(ctx.agro.connect(ctx.productor).liberarPago(1))
+        .to.be.revertedWithCustomError(ctx.agro, "FondosInsuficientes")
+        .withArgs(1n, PRECIO, 0n);
+    });
+
+    it("the buyer can still confirm after the period, and an explicit confirmation emits no tacit event", async function () {
+      const { agro, comprador, productor } = await loadFixture(transaccionAprobada);
+      await time.increase(8 * 24 * 3600);
+      await agro.connect(comprador).aprobarTransaccion(1);
+      await expect(agro.connect(productor).liberarPago(1)).to.not.emit(agro, "ConfirmacionTacita");
+    });
+
+    it("a rejected transaction is never paid, however much time passes", async function () {
+      const { agro, productor } = await loadFixture(transaccionRechazada);
+      await time.increase(30 * 24 * 3600);
+      await expect(agro.connect(productor).liberarPago(1))
+        .to.be.revertedWithCustomError(agro, "TransaccionRechazada")
+        .withArgs(1n);
     });
 
     it("insufficient balance: confirmed but never funded", async function () {

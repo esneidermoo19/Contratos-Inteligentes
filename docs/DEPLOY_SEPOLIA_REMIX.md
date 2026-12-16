@@ -12,7 +12,7 @@ tests; it has no public network configured and never holds a private key.
 ```
 local (Hardhat)                               public (you, manually)
 ───────────────                               ──────────────────────
-contracts/*.sol ──npm test (213 tests)──┐
+contracts/*.sol ──npm test (220 tests)──┐
                                         ├──npm run remix:prepare──► remix/*.sol  ──Remix + MetaMask──► Sepolia
 artifacts (tested bytecode) ────────────┘     (flatten + ABI export      abi/*.json                       │
                                                + bytecode check)                                         │

@@ -380,6 +380,36 @@ describe("Votacion", function () {
         .withArgs(1n);
     });
 
+    it("results are available once the period ends even if the organizer never closes the process", async function () {
+      const ctx = await loadFixture(procesoEnCurso);
+      await votar(ctx, ctx.v1, 2);
+      await votar(ctx, ctx.v2, 2);
+      // still inside the period (fin inclusive): not available
+      await expect(ctx.votacion.obtenerResultados(1))
+        .to.be.revertedWithCustomError(ctx.votacion, "ResultadosNoDisponibles")
+        .withArgs(1n);
+      await time.increaseTo(ctx.fin + 1);
+      expect(await ctx.votacion.consultarEstado(1)).to.equal(Estado.Abierto);
+      const [, votos, total, ganadora, empate] = await ctx.votacion.connect(ctx.observador).obtenerResultados(1);
+      expect(votos).to.deep.equal([0n, 0n, 2n]);
+      expect(total).to.equal(2n);
+      expect(ganadora).to.equal(2n);
+      expect(empate).to.equal(false);
+    });
+
+    it("results stay available after the organizer loses its role and can no longer close", async function () {
+      const ctx = await loadFixture(procesoEnCurso);
+      await votar(ctx, ctx.v1, 0);
+      await ctx.votacion.revokeRole(await ctx.votacion.ORGANIZADOR_ROLE(), ctx.organizador.address);
+      await time.increaseTo(ctx.fin + 1);
+      await expect(ctx.votacion.connect(ctx.organizador).cerrarVotacion(1)).to.be.revertedWithCustomError(
+        ctx.votacion,
+        "NoEsOrganizador",
+      );
+      const [, votos] = await ctx.votacion.obtenerResultados(1);
+      expect(votos).to.deep.equal([1n, 0n, 0n]);
+    });
+
     it("an observer reads correct counts and the winning option after closing", async function () {
       const ctx = await loadFixture(procesoEnCurso);
       await votar(ctx, ctx.v1, 1);

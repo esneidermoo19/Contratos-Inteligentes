@@ -57,8 +57,8 @@ Nothing else (no ERC-20, no Ownable, no proxies) was added because the exercise 
 | All | The administrator (deployer) can grant and revoke management roles. A compromised admin key can authorize malicious laboratories, organizers, oracles or entities. In a real system the admin should be a multisig. |
 | CadenaDeFrio | Readings are only as reliable as the transporter account and its sensor. The contract cannot detect a falsified reading or a badly placed probe. |
 | Miel | The laboratory supplies the measurements; the contract only guarantees the thresholds are applied correctly. A revoked laboratory leaves its pending batch without assessment. |
-| Votacion | Eligibility is only as good as the organizer's off-chain verification (one person could receive several addresses). Block timestamps can be shifted by validators by a few seconds. No vote secrecy, no coercion resistance. |
-| AgroPay | The oracle decides approval; a dishonest or compromised oracle can approve or reject anything. If the oracle is revoked before assessing, the buyer's deposit stays locked. |
+| Votacion | Eligibility is only as good as the organizer's off-chain verification (one person could receive several addresses). Block timestamps can be shifted by validators by a few seconds. No vote secrecy, no coercion resistance. Results become readable once the period ends even if the organizer never closes the process. |
+| AgroPay | The oracle decides approval; a dishonest or compromised oracle can approve or reject anything. If the oracle is revoked before assessing, the buyer's deposit stays locked. The buyer and producer of a transaction can never act as its oracle (`EvaluadorConConflicto`). A buyer who never confirms cannot lock the payment: after `PLAZO_CONFIRMACION` (7 days) the approval counts as tacit acceptance. |
 | GovTrust | The supervisor decides approval. Unused guarantee funds stay locked forever (no withdrawal procedure in the exercise). Contractor and supervisor cannot be replaced. |
 | AgroPay, GovTrust | A beneficiary contract that rejects ETH cannot be paid until it accepts ETH (funds stay safe in escrow). |
 
@@ -66,7 +66,7 @@ Nothing else (no ERC-20, no Ownable, no proxies) was added because the exercise 
 
 See [TEST_RESULTS.md](TEST_RESULTS.md) for full details.
 
-* 213 automated tests, 100 % line and statement coverage.
+* 220 automated tests, 100 % line and statement coverage.
 * Reentrancy attacks with malicious receiver contracts (same and different milestone, payment and refund).
 * 16 mutation checks (deliberately broken rules), 15 detected; the survivor is a redundant protection.
 * Static search for dangerous constructs (none found).

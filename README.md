@@ -16,10 +16,10 @@ Five independent Ethereum smart contracts written in Solidity, built and tested 
 
 ## Status
 
-| Check | Result (2026-12-09) |
+| Check | Result (2026-12-16) |
 |---|---|
 | Compilation | 5 contracts + 2 test mocks, solc 0.8.28, 0 warnings |
-| Tests | **213 passing, 0 failing** |
+| Tests | **220 passing, 0 failing** |
 | Coverage | 100 % lines and statements |
 | Local deployment + demo | all valid flows succeed, all 13 forbidden operations rejected |
 
@@ -32,7 +32,7 @@ Requirements: Node.js ≥ 22.10 and npm.
 ```bash
 npm install          # install dependencies
 npm run compile      # compile the contracts
-npm test             # run the 213 tests
+npm test             # run the 220 tests
 npm run coverage     # coverage report
 ```
 

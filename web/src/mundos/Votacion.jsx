@@ -51,7 +51,7 @@ function paramsHash() {
 }
 
 // ---------------------------------------------------------------- views
-function Resultados({ id }) {
+function Resultados({ id, sinSellar = false }) {
   const r = useDatos(async () => {
     const c = await leer(C);
     const x = await c.obtenerResultados(id);
@@ -64,6 +64,7 @@ function Resultados({ id }) {
   return (
     <div className="resultados">
       <h3>Escrutinio oficial</h3>
+      {sinSellar && <p className="nota">El periodo terminó y ya no se aceptan votos, así que este conteo es definitivo aunque el organizador aún no haya sellado la urna.</p>}
       {opciones.map((o, i) => (
         <div key={i} className={`barra-res ${!empate && i === ganadora && total ? "gana" : ""}`}>
           <span className="op">{o}</span>
@@ -335,8 +336,8 @@ export default function Votacion() {
                   </ul>
                 </div>
 
-                {est === 3 && <Resultados id={elegido} />}
-                {est === 2 && (CON_ACCIONES ? <Cabina id={elegido} P={D.P} opciones={D.opciones} ahora={D.ahora} /> : <p className="nota">Urna abierta: los resultados se publican cuando el organizador la selle, después del {fecha(D.P.fin)}.</p>)}
+                {(est === 3 || (est === 2 && ahora > Number(D.P.fin))) && <Resultados id={elegido} sinSellar={est === 2} />}
+                {est === 2 && ahora <= Number(D.P.fin) && (CON_ACCIONES ? <Cabina id={elegido} P={D.P} opciones={D.opciones} ahora={D.ahora} /> : <p className="nota">Urna abierta: los resultados se publican cuando termine el periodo, después del {fecha(D.P.fin)}.</p>)}
                 {est === 1 && <p className="nota">El organizador aún no abre la urna. Mientras tanto puede reemplazar el padrón; al abrir, queda congelado.</p>}
 
                 {CON_ACCIONES && <HerramientaPadron id={elegido} P={D.P} esOrganizador={esOrg} />}
