@@ -73,11 +73,18 @@ See [TEST_RESULTS.md](TEST_RESULTS.md) for full details.
 * The flattened Remix sources compile (solc-js 0.8.28, optimizer 200, cancun) to the same runtime
   bytecode and ABI as the tested artifacts (`npm run remix:prepare`); changing the optimizer runs, the
   EVM version or one constant is detected as different.
-* `npm audit`: 0 vulnerabilities in the runtime dependency; 25 in dev-only tooling with no upstream fix,
+* `npm audit`: 0 vulnerabilities in the runtime dependency; 22 in dev-only tooling (2026-12-25),
   not part of the deployed bytecode.
 
 **Not performed:** professional audit, Slither or other static analyzers, fuzzing / invariant testing
-tools, formal verification. The Sepolia deployment is pending (manual, by the project owner).
+tools, formal verification.
+
+**Sepolia status (checked 2026-12-25 with `npm run sepolia:check`):** CadenaDeFrio, Miel and GovTrust match the
+tested bytecode and the deployer holds its roles. **AgroPay and Votacion do not match:** the live instances
+predate the 2026-12-16 fixes. On them, a buyer who never confirms can lock an approved payment, the buyer or
+producer can be the evaluator, and results stay hidden if the organizer never closes the process. The table in
+§4 describes the source code; it applies on Sepolia once both contracts are redeployed
+(see [DEPLOY_SEPOLIA_REMIX.md §9](DEPLOY_SEPOLIA_REMIX.md#9-redeploying-a-contract)).
 
 ## 6. Keys and networks
 
@@ -96,5 +103,13 @@ tools, formal verification. The Sepolia deployment is pending (manual, by the pr
 * The project contains no private keys, seed phrases or API keys. `.env*` and `*.key` files are
   git-ignored. An Etherscan API key, if used for verification, belongs in the Remix plugin, not here.
 * **Integrity of what is deployed:** `npm run remix:prepare` proves each `remix/*.sol` compiles to the
-  tested runtime bytecode, and `npm run sepolia:check` proves the code at each Sepolia address is that
-  same bytecode.
+  tested runtime bytecode, and `npm run sepolia:check` reports whether the code at each Sepolia
+  address is that same bytecode (see §5 for the current result).
+
+## 7. Frontend
+
+* The site has no backend, stores no keys and never asks for one; signing happens inside MetaMask.
+* It accepts only chainId 11155111 and checks it again before every transaction.
+* Hiding or showing buttons is a convenience. Permissions are enforced by the contracts.
+* nginx sends `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` and
+  `X-Frame-Options: SAMEORIGIN`. There is no Content-Security-Policy header.

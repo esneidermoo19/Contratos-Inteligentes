@@ -1,33 +1,56 @@
 # Contratos Inteligentes – five academic smart contracts
 
-Five independent Ethereum smart contracts written in Solidity, built and tested locally with Hardhat 3.
+Five independent Ethereum smart contracts written in Solidity, built and tested locally with Hardhat 3,
+deployed on the Ethereum Sepolia testnet and browsable at <https://contratos.ttr.lat>.
 
 | Contract | What it does |
 |---|---|
-| **CadenaDeFrio** (Cold Chain) | Records the temperature of a batch in transport; a reading outside 2–8 °C puts it in quarantine, and a quarantined batch can never be dispatched or delivered. |
-| **Miel** (Honey) | Laboratories submit moisture, HMF and δ13C results; the contract approves or rejects the batch with the thresholds 20 %, 40 mg/kg and −24.5 ‰, and certifies only approved batches. |
-| **Votacion** (Voting) | Only members of an authorized group (proved with a Merkle proof, no personal data on-chain) can vote, once per process, within a voting period. |
-| **AgroPay** | Escrow for a purchase: the buyer's deposit reaches the producer only after an authorized oracle approves the batch and the buyer confirms; rejected → refund. |
-| **GovTrust** | Escrow of a public-contract guarantee: each milestone is paid only after supervisor approval, once, and never beyond the available balance. |
+| ❅ **CadenaDeFrio** (Cold Chain) | Records the temperature of a batch in transport; a reading outside 2–8 °C puts it in quarantine, and a quarantined batch can never be dispatched or delivered. |
+| ⬢ **Miel** (Honey) | Laboratories submit moisture, HMF and δ13C results; the contract approves or rejects the batch with the thresholds 20 %, 40 mg/kg and −24.5 ‰, and certifies only approved batches. |
+| ✎ **Votacion** (Voting) | Only members of an authorized group (proved with a Merkle proof, no personal data on-chain) can vote, once per process, within a voting period. |
+| ⇄ **AgroPay** | Escrow for a purchase: the buyer's deposit reaches the producer only after an authorized oracle approves the batch and the buyer confirms (or lets 7 days pass without confirming); rejected → refund. |
+| ⌂ **GovTrust** | Escrow of a public-contract guarantee: each milestone is paid only after supervisor approval, once, and never beyond the available balance. |
 
 > **Academic project.** Not audited. Public deployment is limited to the **Ethereum Sepolia testnet**,
 > done manually with Remix + MetaMask; never Ethereum Mainnet, never real funds.
 > Votacion does not provide vote secrecy. See [docs/SECURITY.md](docs/SECURITY.md).
 
-## Status
+## ◆ Status
 
-| Check | Result (2026-12-16) |
+| Check | Result (2026-12-25) |
 |---|---|
 | Compilation | 5 contracts + 2 test mocks, solc 0.8.28, 0 warnings |
 | Tests | **220 passing, 0 failing** |
 | Coverage | 100 % lines and statements |
 | Local deployment + demo | all valid flows succeed, all 13 forbidden operations rejected |
+| Remix files | the 5 flattened files compile to the tested bytecode and ABI |
+| Sepolia deployment | 5 contracts live; 3 match this repository, **AgroPay and Votacion are pending redeployment** |
 
 Details: [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md) · raw outputs in [`reports/`](reports).
 
-## Quick start
+## ◆ Live deployment (Sepolia)
 
-Requirements: Node.js ≥ 22.10 and npm.
+| Contract | Address on Sepolia | Same bytecode as this repository |
+|---|---|---|
+| CadenaDeFrio | [`0x560e8Dc024a36Ea4029320f0Ab74aD0BbCE827B4`](https://sepolia.etherscan.io/address/0x560e8Dc024a36Ea4029320f0Ab74aD0BbCE827B4) | ✓ |
+| Miel | [`0x6509A9Ce9788164763A95a89fB9374CCe216B1De`](https://sepolia.etherscan.io/address/0x6509A9Ce9788164763A95a89fB9374CCe216B1De) | ✓ |
+| Votacion | [`0xE7Da2Bead2b0d0cBA56d7049137e06869Bd57Ed2`](https://sepolia.etherscan.io/address/0xE7Da2Bead2b0d0cBA56d7049137e06869Bd57Ed2) | ✗ previous version |
+| AgroPay | [`0xE94E31Cae3e11458558bE72030A217FedfFaD7a4`](https://sepolia.etherscan.io/address/0xE94E31Cae3e11458558bE72030A217FedfFaD7a4) | ✗ previous version |
+| GovTrust | [`0xfb2418Fd2CCBCf7d0b8553860B8Bf8A942d225ad`](https://sepolia.etherscan.io/address/0xfb2418Fd2CCBCf7d0b8553860B8Bf8A942d225ad) | ✓ |
+
+The contracts are not upgradeable. The AgroPay and Votacion instances on Sepolia were deployed before the
+2026-12-16 fixes, so until they are redeployed they behave differently from the source and from the rest of
+this documentation:
+
+* **AgroPay:** no tacit acceptance (a buyer who never confirms keeps the payment locked), and the buyer or the
+  producer could also act as evaluator.
+* **Votacion:** results can be read only after the organizer closes the process.
+
+Steps to replace them: [DEPLOY_SEPOLIA_REMIX.md §9](docs/DEPLOY_SEPOLIA_REMIX.md#9-redeploying-a-contract).
+
+## ◆ Quick start
+
+Requirements: Node.js ≥ 22.10 and npm (checked with Node 22.24 and 24.16).
 
 ```bash
 npm install          # install dependencies
@@ -46,7 +69,7 @@ npm run demo:local   # terminal 2: run a scenario per contract (valid + forbidde
 
 On Windows PowerShell, if scripts are blocked, use `npm.cmd` / `npx.cmd`.
 
-## Public frontend (`web/`)
+## ◆ Public frontend (`web/`)
 
 Site with one themed "room" per contract (Criolab, La Colmena, La Asamblea, El Mercado, La Obra),
 published at <https://contratos.ttr.lat>. Without a wallet it reads the contracts through a public Sepolia RPC
@@ -66,7 +89,7 @@ npm run build        # static site in web/dist
 Container: `web/Dockerfile` (build context = repository root) serves `web/dist` with nginx on port 80
 (`/salud` health check).
 
-## Deployment workflow
+## ◆ Deployment workflow
 
 Local development and public deployment are independent:
 
@@ -91,7 +114,7 @@ npx hardhat test mocha test/AgroPay.test.js
 npx hardhat test mocha test/GovTrust.test.js
 ```
 
-## Project structure
+## ◆ Project structure
 
 ```
 contracts/             CadenaDeFrio.sol, Miel.sol, Votacion.sol, AgroPay.sol, GovTrust.sol
@@ -103,13 +126,14 @@ scripts/prepare-remix.js  flatten + ABI export + bytecode equivalence check for 
 scripts/check-sepolia.js  read-only verification of the Sepolia deployment
 remix/                 flattened single-file sources to deploy with Remix (generated)
 abi/                   ABI of each contract + index.json with roles, units and settings (generated)
+web/                   public frontend: React + Vite, Dockerfile and nginx.conf
 config/sepolia.json    Sepolia chain id, public RPC endpoints and deployed addresses
 docs/                  documentation (below)
 reports/               raw outputs of compile, tests, coverage, gas and npm audit
 hardhat.config.js      Hardhat 3 configuration (local networks only)
 ```
 
-## Documentation
+## ◆ Documentation
 
 | Document | Content |
 |---|---|
@@ -121,7 +145,7 @@ hardhat.config.js      Hardhat 3 configuration (local networks only)
 | [TEST_RESULTS.md](docs/TEST_RESULTS.md) | Test results report with coverage, mutation checks, deployment and demo results |
 | [DEPLOY_SEPOLIA_REMIX.md](docs/DEPLOY_SEPOLIA_REMIX.md) | Step-by-step manual deployment to Sepolia with Remix + MetaMask, role setup, verification |
 
-## Units
+## ◆ Units
 
 Decimals are stored as integers multiplied by 100:
 
@@ -135,17 +159,18 @@ Decimals are stored as integers multiplied by 100:
 
 Money is in wei (1 ETH = 10¹⁸ wei). Off-chain documents are referenced by a `bytes32` hash.
 
-## Technology
+## ◆ Technology
 
 Solidity 0.8.28 · Hardhat 3.25 · OpenZeppelin Contracts 5.6.1 (`AccessControl`, `ReentrancyGuard`,
-`MerkleProof`) · ethers 6 · Mocha + Chai · @openzeppelin/merkle-tree (tests / tooling only).
+`MerkleProof`) · ethers 6 · Mocha + Chai · @openzeppelin/merkle-tree (tests, demo and frontend).
+Frontend: React 19 · Vite 8 · nginx.
 
-## Reference project
+## ◆ Reference project
 
 A classmate's project (`Trabajos_BlockChain.zip`) was consulted read-only to identify tools. No code was
 copied and its files were not modified; this is an independent implementation (see
 [ARCHITECTURE.md §8](docs/ARCHITECTURE.md#8-relationship-with-the-reference-project)).
 
-## License
+## ◆ License
 
 MIT (SPDX headers in each contract).

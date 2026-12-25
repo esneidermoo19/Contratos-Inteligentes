@@ -10,6 +10,9 @@ changes on the blockchain, the sender only pays the gas used, and the client rec
 Units used across the project: decimals are stored multiplied by 100 (e.g. 4.37 °C → `437`), money in
 wei (1 ETH = 10¹⁸ wei).
 
+> These documents describe the source code of this repository. The AgroPay and Votacion instances currently on
+> Sepolia are the previous version; the differences are listed in the [README](../README.md#-live-deployment-sepolia).
+
 ---
 
 ## 1. CadenaDeFrio – Cold Chain

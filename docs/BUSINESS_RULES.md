@@ -7,6 +7,9 @@ thresholds), the contract does not contain one.
 
 Notation: `function` → `Error` raised when the rule is violated.
 
+> These documents describe the source code of this repository. The AgroPay and Votacion instances currently on
+> Sepolia are the previous version; the differences are listed in the [README](../README.md#-live-deployment-sepolia).
+
 ---
 
 ## 1. CadenaDeFrio (Cold Chain)

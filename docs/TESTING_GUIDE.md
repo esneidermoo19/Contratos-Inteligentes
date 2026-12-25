@@ -2,7 +2,7 @@
 
 ## 1. Prerequisites
 
-* Node.js ≥ 22.10 (tested with 24.16) and npm.
+* Node.js ≥ 22.10 (tested with 22.24 and 24.16) and npm.
 * From the project folder, install dependencies once:
 
 ```bash
@@ -27,9 +27,15 @@ npm install
 | End-to-end demo on the local node | `npm run demo:local` (after deploying) |
 | Deploy to a throw-away in-process chain | `npm run deploy:inprocess` |
 | Generate Remix files + ABIs and prove they match the tested bytecode | `npm run remix:prepare` |
-| Read-only check of the Sepolia deployment (after filling `config/sepolia.json`) | `npm run sepolia:check` |
+| Read-only check of the Sepolia deployment | `npm run sepolia:check` |
+| Frontend against Sepolia / the local node | `cd web && npm install`, then `npm run dev` / `npm run dev:local` |
+| Frontend production build | `cd web && npm run build` |
 
-Expected result of `npm test`: `220 passing`.
+Expected result of `npm test`: `220 passing`. The frontend has no automated tests.
+
+`npm run sepolia:check` needs the compiled artifacts (`npm run compile`). It currently reports `DOES NOT MATCH` for
+AgroPay and Votacion and exits with code 1, because both are pending redeployment (see
+[DEPLOY_SEPOLIA_REMIX.md §9](DEPLOY_SEPOLIA_REMIX.md#9-redeploying-a-contract)).
 
 ## 3. How the tests are organized
 
@@ -65,7 +71,7 @@ One independent file per contract in `test/`. Every file:
 | State transitions | operations before / after the allowed state, final states |
 | Transfers | balance changes, custody invariant, reentrancy attackers, receivers that reject ETH |
 
-### Time-dependent tests (Votacion)
+### Time-dependent tests (Votacion, AgroPay)
 
 `networkHelpers.time` controls the clock of the simulated chain:
 
@@ -116,8 +122,8 @@ npx hardhat run scripts/demo.js   --network localhost
 ```
 
 `deploy.js` writes the addresses to `deployments/localhost.json`; `demo.js` reads them and, for each
-contract, runs a valid flow and several forbidden operations, printing the events (`✔`) and the error
-of each rejected operation (`✘ … rejected with: <Error>`). It ends with
+contract, runs a valid flow and several forbidden operations, printing the events of the valid ones and
+`rejected with: <Error>` for each forbidden one. It ends with
 `Demo finished: every expected rejection was rejected, every valid operation succeeded.` and throws
 `UNEXPECTED` if a forbidden operation is ever accepted. The demo can be run repeatedly on the same node.
 
@@ -158,5 +164,6 @@ them finished with its 13 expected rejections.
 | `cannot be chained after "emit"` | assert balances in a separate `expect` (see §3) |
 | Later tests fail with "already deposited"/unexpected state after one failure | an un-awaited transaction from the failing test was mined later; fix the first failure |
 | `deployments/localhost.json not found` | run `scripts/deploy.js --network localhost` first |
+| `HHE905` or a failed compiler download | the network blocks `binaries.soliditylang.org`; allow it, or point `solidity.path` in a local, uncommitted copy of the config to a solc 0.8.28 binary |
 | `ECONNREFUSED 127.0.0.1:8545` | the local node is not running |
 | Addresses differ from the docs | normal after transactions on the node; a fresh node always gives the same first addresses |

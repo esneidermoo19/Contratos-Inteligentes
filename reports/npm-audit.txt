@@ -1,31 +1,23 @@
-# Command: npm audit (all) and npm audit --omit=dev   (2026-12-16T16:58:04Z)
+# Command: npm audit (all) and npm audit --omit=dev   (2026-12-25T02:44:31Z)
 ## npm audit --omit=dev (runtime dependencies used by the contracts)
 found 0 vulnerabilities
 
 ## npm audit (including dev tooling)
 # npm audit report
 
-glob  <=14.0.5
+glob  9.0.0 - 14.0.5
 Severity: moderate
 Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern` - https://github.com/advisories/GHSA-qxr8-q827-836c
-Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces - https://github.com/advisories/GHSA-c6wh-w8c3-cv3g
 Depends on vulnerable versions of minimatch
 fix available via `npm audit fix`
 node_modules/glob
-node_modules/typechain/node_modules/glob
-  typechain  <=0.2.7 || >=5.0.0
-  Depends on vulnerable versions of glob
-  node_modules/typechain
-    @typechain/ethers-v6  *
-    Depends on vulnerable versions of ethers
-    Depends on vulnerable versions of typechain
-    node_modules/@typechain/ethers-v6
 
 minimatch  7.0.0 - 11.0.7
 Severity: moderate
 minimatch has potential denial of service via globparts amplification - https://github.com/advisories/GHSA-g3hv-75wg-m249
 minimatch: minimatch.escape() output matches more or less than the literal input - https://github.com/advisories/GHSA-c859-jr93-m5j4
-No fix available
+fix available via `npm audit fix --force`
+Will install mocha@11.4.0, which is a breaking change
 node_modules/minimatch
   mocha  >=11.5.0
   Depends on vulnerable versions of minimatch
@@ -45,8 +37,6 @@ node_modules/minimatch
     Depends on vulnerable versions of @nomicfoundation/hardhat-network-helpers
     Depends on vulnerable versions of @nomicfoundation/hardhat-typechain
     Depends on vulnerable versions of @nomicfoundation/hardhat-verify
-    Depends on vulnerable versions of @nomicfoundation/ignition-core
-    Depends on vulnerable versions of ethers
     Depends on vulnerable versions of hardhat
     Depends on vulnerable versions of mocha
     node_modules/@nomicfoundation/hardhat-toolbox-mocha-ethers
@@ -70,36 +60,11 @@ node_modules/uuid
 ws  8.0.0 - 8.22.2
 Severity: high
 ws: Memory exhaustion DoS via unbounded automatic pong responses - https://github.com/advisories/GHSA-37g9-w4hg-h9qr
-No fix available
+fix available via `npm audit fix`
 node_modules/ws
-  ethers  >=6.0.0-beta.1
+  ethers  6.0.0-beta.1 - 6.17.0
   Depends on vulnerable versions of ws
   node_modules/ethers
-    @nomicfoundation/hardhat-ethers  *
-    Depends on vulnerable versions of @nomicfoundation/hardhat-zod-utils
-    Depends on vulnerable versions of ethers
-    Depends on vulnerable versions of hardhat
-    Depends on vulnerable versions of zod
-    node_modules/@nomicfoundation/hardhat-ethers
-    @nomicfoundation/hardhat-ethers-chai-matchers  *
-    Depends on vulnerable versions of ethers
-    Depends on vulnerable versions of hardhat
-    node_modules/@nomicfoundation/hardhat-ethers-chai-matchers
-    @nomicfoundation/hardhat-ignition-ethers  *
-    Depends on vulnerable versions of @nomicfoundation/hardhat-ignition
-    Depends on vulnerable versions of @nomicfoundation/hardhat-verify
-    Depends on vulnerable versions of @nomicfoundation/ignition-core
-    Depends on vulnerable versions of ethers
-    Depends on vulnerable versions of hardhat
-    node_modules/@nomicfoundation/hardhat-ignition-ethers
-    @nomicfoundation/ignition-core  *
-    Depends on vulnerable versions of ethers
-    node_modules/@nomicfoundation/ignition-core
-      @nomicfoundation/hardhat-ignition  *
-      Depends on vulnerable versions of @nomicfoundation/hardhat-verify
-      Depends on vulnerable versions of @nomicfoundation/ignition-core
-      Depends on vulnerable versions of hardhat
-      node_modules/@nomicfoundation/hardhat-ignition
 
 zod  <4.6.6
 Severity: high
@@ -107,6 +72,11 @@ Zod can exhaust memory while validating oversized constrained collections - http
 fix available via `npm audit fix --force`
 Will install hardhat@2.30.0, which is a breaking change
 node_modules/zod
+  @nomicfoundation/hardhat-ethers  3.0.7 || >=4.0.0-next.0
+  Depends on vulnerable versions of @nomicfoundation/hardhat-zod-utils
+  Depends on vulnerable versions of hardhat
+  Depends on vulnerable versions of zod
+  node_modules/@nomicfoundation/hardhat-ethers
   @nomicfoundation/hardhat-keystore  *
   Depends on vulnerable versions of @nomicfoundation/hardhat-zod-utils
   Depends on vulnerable versions of hardhat
@@ -114,10 +84,7 @@ node_modules/zod
   node_modules/@nomicfoundation/hardhat-keystore
   @nomicfoundation/hardhat-typechain  *
   Depends on vulnerable versions of @nomicfoundation/hardhat-zod-utils
-  Depends on vulnerable versions of @typechain/ethers-v6
-  Depends on vulnerable versions of ethers
   Depends on vulnerable versions of hardhat
-  Depends on vulnerable versions of typechain
   Depends on vulnerable versions of zod
   node_modules/@nomicfoundation/hardhat-typechain
   @nomicfoundation/hardhat-verify  2.0.9 || >=3.0.0-next.13
@@ -125,6 +92,15 @@ node_modules/zod
   Depends on vulnerable versions of hardhat
   Depends on vulnerable versions of zod
   node_modules/@nomicfoundation/hardhat-verify
+    @nomicfoundation/hardhat-ignition  >=3.0.0-next.0
+    Depends on vulnerable versions of @nomicfoundation/hardhat-verify
+    Depends on vulnerable versions of hardhat
+    node_modules/@nomicfoundation/hardhat-ignition
+    @nomicfoundation/hardhat-ignition-ethers  >=3.0.0-next.0
+    Depends on vulnerable versions of @nomicfoundation/hardhat-ignition
+    Depends on vulnerable versions of @nomicfoundation/hardhat-verify
+    Depends on vulnerable versions of hardhat
+    node_modules/@nomicfoundation/hardhat-ignition-ethers
   @nomicfoundation/hardhat-zod-utils  *
   Depends on vulnerable versions of zod
   node_modules/@nomicfoundation/hardhat-zod-utils
@@ -132,17 +108,17 @@ node_modules/zod
   Depends on vulnerable versions of @nomicfoundation/hardhat-zod-utils
   Depends on vulnerable versions of zod
   node_modules/hardhat
+    @nomicfoundation/hardhat-ethers-chai-matchers  *
+    Depends on vulnerable versions of hardhat
+    node_modules/@nomicfoundation/hardhat-ethers-chai-matchers
     @nomicfoundation/hardhat-network-helpers  >=3.0.0-next.0
     Depends on vulnerable versions of hardhat
     node_modules/@nomicfoundation/hardhat-network-helpers
 
-25 vulnerabilities (8 moderate, 17 high)
+22 vulnerabilities (7 moderate, 15 high)
 
 To address issues that do not require attention, run:
   npm audit fix
 
-To address all issues possible (including breaking changes), run:
+To address all issues (including breaking changes), run:
   npm audit fix --force
-
-Some issues need review, and may require choosing
-a different dependency.
