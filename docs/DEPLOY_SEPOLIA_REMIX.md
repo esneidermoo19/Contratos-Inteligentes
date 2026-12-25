@@ -7,6 +7,18 @@ tests; it has no public network configured and never holds a private key.
 > Never share your seed phrase or private key with anyone (or any tool, chat or website).
 > Use a MetaMask account created only for this project that holds no real funds.
 
+**Current state (2026-12-25).** All five contracts are deployed and recorded in `config/sepolia.json`. AgroPay and
+Votacion changed afterwards and are pending redeployment: go to [§9](#9-redeploying-a-contract). The other
+sections describe a deployment from scratch.
+
+| Contract | Address on Sepolia | Same bytecode as this repository |
+|---|---|---|
+| CadenaDeFrio | [`0x560e8Dc024a36Ea4029320f0Ab74aD0BbCE827B4`](https://sepolia.etherscan.io/address/0x560e8Dc024a36Ea4029320f0Ab74aD0BbCE827B4) | ✓ |
+| Miel | [`0x6509A9Ce9788164763A95a89fB9374CCe216B1De`](https://sepolia.etherscan.io/address/0x6509A9Ce9788164763A95a89fB9374CCe216B1De) | ✓ |
+| Votacion | [`0xE7Da2Bead2b0d0cBA56d7049137e06869Bd57Ed2`](https://sepolia.etherscan.io/address/0xE7Da2Bead2b0d0cBA56d7049137e06869Bd57Ed2) | ✗ previous version |
+| AgroPay | [`0xE94E31Cae3e11458558bE72030A217FedfFaD7a4`](https://sepolia.etherscan.io/address/0xE94E31Cae3e11458558bE72030A217FedfFaD7a4) | ✗ previous version |
+| GovTrust | [`0xfb2418Fd2CCBCf7d0b8553860B8Bf8A942d225ad`](https://sepolia.etherscan.io/address/0xfb2418Fd2CCBCf7d0b8553860B8Bf8A942d225ad) | ✓ |
+
 ## 0. Workflow at a glance
 
 ```
@@ -33,7 +45,7 @@ config/sepolia.json ◄── you paste the 5 addresses ────────
 2. MetaMask: create (or select) a dedicated account and switch the network to **Sepolia**
    (MetaMask → network selector → enable "Show test networks" → *Sepolia*).
 3. Get Sepolia test ETH from a faucet (search "Sepolia faucet"; some require a small Mainnet balance or a
-   login). **0.05 SepoliaETH is enough**: the five deployments use about 9.5 million gas in total
+   login). **0.05 SepoliaETH is enough**: the five deployments use about 9.65 million gas in total
    (see the table in §3) and Sepolia gas prices are usually a few gwei or less.
 
 ## 2. Load the files in Remix
@@ -71,8 +83,8 @@ config/sepolia.json ◄── you paste the 5 addresses ────────
 |---|---|---:|---|
 | CadenaDeFrio | none | 1 556 888 | `DEFAULT_ADMIN_ROLE`, `LABORATORIO_ROLE` |
 | Miel | none | 1 931 571 | `DEFAULT_ADMIN_ROLE`, `COOPERATIVA_ROLE` |
-| Votacion | none | 1 786 201 | `DEFAULT_ADMIN_ROLE`, `ORGANIZADOR_ROLE` |
-| AgroPay | none | 2 379 410 | `DEFAULT_ADMIN_ROLE`, `AUDITOR_ROLE` |
+| Votacion | none | 1 804 156 | `DEFAULT_ADMIN_ROLE`, `ORGANIZADOR_ROLE` |
+| AgroPay | none | 2 467 825 | `DEFAULT_ADMIN_ROLE`, `AUDITOR_ROLE` |
 | GovTrust | none | 1 888 661 | `DEFAULT_ADMIN_ROLE`, `ENTIDAD_ROLE` |
 
 6. After each deployment, copy from *Deployed Contracts* (or the Remix terminal) the **contract
@@ -94,7 +106,7 @@ config/sepolia.json ◄── you paste the 5 addresses ────────
    ```bash
    npm run sepolia:check
    ```
-   Expected for each contract: `✔ … bytecode matches tested artifact  deployer roles OK`.
+   Expected on each contract's line: `bytecode matches tested artifact  deployer roles OK`.
    The script aborts if the RPC is not Sepolia, so it can never act on Mainnet.
 
 ## 5. Optional: verify the source on Etherscan
@@ -145,11 +157,11 @@ Role identifiers (also in `abi/index.json`; you can read them in Remix by clicki
 | `remix/<Contract>.sol` | Flattened, self-contained source with the exact Remix settings in its header |
 | `abi/<Contract>.json` | ABI of each contract (Remix *At Address*, frontend, Etherscan) |
 | `abi/index.json` | Compiler settings, network, units, constructor arguments, role hashes, roles of the deployer |
-| `config/sepolia.json` | Chain id, public RPC endpoints, explorer, and the deployed addresses (to fill in) |
+| `config/sepolia.json` | Chain id, public RPC endpoints, explorer, and the deployed addresses |
 
-The public frontend (next step) will read `abi/` and `config/sepolia.json`: anyone can browse the five
-contracts read-only through the public RPC, and MetaMask users on Sepolia can send the transactions their
-roles allow.
+The public frontend (<https://contratos.ttr.lat>, code in `web/`) bundles `abi/` and `config/sepolia.json`: anyone
+can browse the five contracts read-only through the public RPC, and MetaMask users on Sepolia can send the
+transactions their roles allow.
 
 ## 8. If something goes wrong
 
@@ -158,6 +170,27 @@ roles allow.
 | MetaMask shows a very high fee or "Ethereum Mainnet" | Reject; switch to Sepolia |
 | `insufficient funds` | Get more SepoliaETH from a faucet |
 | Remix compiles a different contract than expected | Select the contract with the file's name in the *Contract* dropdown |
-| `sepolia:check` says `DOES NOT MATCH` | Compiler settings differed (see §2.3) or the wrong address was pasted; redeploy with the right settings |
+| `sepolia:check` says `DOES NOT MATCH` | Compiler settings differed (see §2.3) or the wrong address was pasted; redeploy with the right settings. For AgroPay and Votacion it is expected until §9 is done |
 | `sepolia:check` says `no contract code` | Wrong address, or the transaction was not mined yet |
 | A contract was deployed twice | Use the latest address in `config/sepolia.json`; the old one is simply unused |
+
+## 9. Redeploying a contract
+
+Contracts are not upgradeable: a change in `contracts/` reaches Sepolia only as a new contract at a new address.
+Pending on 2026-12-25: **AgroPay** and **Votacion**.
+
+1. Run `npm test` and `npm run remix:prepare` (§1).
+2. Upload the new `remix/AgroPay.sol` and `remix/Votacion.sol` to Remix, replacing the old copies, and compile
+   them with the settings of §2.
+3. Deploy both with the same dedicated account (§3).
+4. Replace their `address` and `deploymentTx` in `config/sepolia.json`.
+5. Run `npm run sepolia:check`. It must end with `No problems found.`
+6. Grant the roles again (§6): a new contract starts with only the deployer's roles. AgroPay needs
+   `autorizarEvaluador` for each oracle.
+7. Commit the new addresses, then rebuild and redeploy the site, because the addresses are bundled at build time.
+   Do not use `[skip ci]` / `[skip cd]` in this commit if the site is deployed automatically.
+8. Update the address tables in `README.md` and in this guide.
+
+The new contracts start empty. Existing batches and voting processes stay readable at the old addresses, but the
+site will no longer show them. Before replacing AgroPay, check that `totalEnCustodia` is 0 on the old address so
+no deposit is left behind (it was 0 on 2026-12-25).

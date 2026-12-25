@@ -3,7 +3,8 @@
 ## 1. Overview
 
 Five independent Solidity contracts, each solving one business case of the exercise. They do not
-call each other; each one can be deployed, tested and used on its own.
+call each other; each one can be deployed, tested and used on its own. A static website (`web/`, §9) reads
+them from Sepolia and lets MetaMask users send transactions.
 
 | Contract | Business case | Holds ETH? | OpenZeppelin components |
 |---|---|---|---|
@@ -22,8 +23,9 @@ call each other; each one can be deployed, tested and used on its own.
 | Library | OpenZeppelin Contracts | 5.6.1 | Audited, widely used implementations of roles, reentrancy guard and Merkle proofs |
 | Client | ethers.js | 6.17.0 | Contract interaction in tests and scripts |
 | Tests | Mocha + Chai (+ Hardhat chai matchers) | 12 / 5 | Requested by the exercise; revert, event and balance assertions |
-| Tooling | @openzeppelin/merkle-tree | 1.0.8 (dev only) | Builds the off-chain voter tree with exactly the leaf format the contract verifies |
-| Runtime | Node.js / npm | ≥ 22.10 (tested on 24.16) | Required by Hardhat 3 |
+| Tooling | @openzeppelin/merkle-tree | 1.0.8 (tests, demo, frontend) | Builds the off-chain voter tree with exactly the leaf format the contract verifies |
+| Frontend | React / Vite | 19.3 / 8.4 | Static site, no backend; served by nginx in a container |
+| Runtime | Node.js / npm | ≥ 22.10 (tested on 22.24 and 24.16) | Required by Hardhat 3 |
 
 Compiler settings: optimizer enabled (200 runs), EVM target `cancun`. Only local networks are
 configured in Hardhat (`default` in-process chain and `localhost` node, chainId 31337).
@@ -48,13 +50,18 @@ scripts/
 remix/                      generated flattened single-file sources for Remix / Etherscan
 abi/                        generated ABIs + index.json (roles, units, compiler settings)
 config/sepolia.json         chain id, public RPC endpoints, explorer, deployed addresses
+web/                        public frontend (see §9)
+  src/comun/                chain access (cadena.js), app state (contexto.jsx), shared UI (ui.jsx)
+  src/mundos/               one page per contract
+  src/estilos/              styles
+  Dockerfile  nginx.conf    container image: build with Node, serve with nginx
 docs/                       this documentation
 reports/                    raw outputs of compile, tests, coverage, gas and npm audit
 hardhat.config.js  package.json  .gitignore  README.md
 ```
 
 Adaptation compared with the structure proposed in the exercise: `contracts/mocks/`, `scripts/demo.js`,
-`docs/TEST_RESULTS.md` and `reports/` were added. Hardhat 3 normally deploys with Ignition modules; a
+`docs/TEST_RESULTS.md`, `reports/`, `remix/`, `abi/`, `config/` and `web/` were added. Hardhat 3 normally deploys with Ignition modules; a
 plain `scripts/deploy.js` was kept because the exercise asked for it.
 
 ## 4. Development and deployment workflow
@@ -67,7 +74,8 @@ contracts/*.sol → compile → 220 tests            remix/*.sol → Remix IDE �
              └── npm run remix:prepare ──────────────┘                                  │
                  (flatten, export ABI, prove same bytecode as tested)                   │
 config/sepolia.json ◄────────── deployed addresses (public) ────────────────────────────┘
-      └── npm run sepolia:check (read-only: right chain, same bytecode, deployer roles)
+      ├── npm run sepolia:check (read-only: right chain, same bytecode, deployer roles)
+      └── web/ (reads the addresses and abi/ at build time) → container → https://contratos.ttr.lat
 ```
 
 * Hardhat never connects to a public network and stores no private key; there is no Hardhat keystore.
@@ -192,4 +200,28 @@ This implementation is independent:
 | Reentrancy | Hand-written lock | OpenZeppelin `ReentrancyGuard` + CEI, verified with attacker contracts |
 | Scale | Tenths (x10) | Hundredths (x100) |
 | GovTrust payment | Paid inside the approval | Separate approval and pull-payment release, per-contract balance, approval history |
-| Tests | None | 213 automated tests, 100 % coverage, mutation checks |
+| Tests | None | 220 automated tests, 100 % coverage, mutation checks |
+
+## 9. Public frontend (`web/`)
+
+A single-page React site with hash routes and no backend. The interface is in Spanish.
+
+| Route | Page | Contract |
+|---|---|---|
+| `#/` | Portal | all five |
+| `#/frio` | Criolab | CadenaDeFrio |
+| `#/miel` | La Colmena | Miel |
+| `#/votacion` | La Asamblea | Votacion |
+| `#/agropay` | El Mercado | AgroPay |
+| `#/govtrust` | La Obra | GovTrust |
+
+* **Reading** uses a public Sepolia RPC from `config/sepolia.json`; if one does not answer, the next is tried.
+  No wallet is needed.
+* **Writing** uses the visitor's MetaMask. Each transaction re-checks the chainId and is simulated first
+  (`staticCall`), so a rule violation is explained before MetaMask asks for a signature.
+* **Modes:** `VITE_ACCIONES=1` shows the transaction forms (the container default), any other value builds a
+  read-only site. `npm run dev:local` targets the local Hardhat node with its unlocked test accounts.
+* **Addresses and ABIs are bundled at build time.** After editing `config/sepolia.json` or `abi/`, the site
+  must be rebuilt and redeployed to show the change.
+* **Container:** `web/Dockerfile`, build context = repository root, port 80, health check at `/salud`. nginx
+  sends `X-Content-Type-Options`, `Referrer-Policy` and `X-Frame-Options` on every page and asset.
