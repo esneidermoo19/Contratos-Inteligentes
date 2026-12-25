@@ -1,5 +1,7 @@
 # Testing Guide
 
+**English** · [Español](TESTING_GUIDE.es.md)
+
 ## 1. Prerequisites
 
 * Node.js ≥ 22.10 (tested with 22.24 and 24.16) and npm.

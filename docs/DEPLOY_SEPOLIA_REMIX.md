@@ -1,5 +1,7 @@
 # Deploying to Ethereum Sepolia with Remix IDE + MetaMask
 
+**English** · [Español](DEPLOY_SEPOLIA_REMIX.es.md)
+
 This guide is for the **manual** public deployment. Hardhat is used only for local compilation and
 tests; it has no public network configured and never holds a private key.
 
@@ -189,7 +191,7 @@ Pending on 2026-12-25: **AgroPay** and **Votacion**.
    `autorizarEvaluador` for each oracle.
 7. Commit the new addresses, then rebuild and redeploy the site, because the addresses are bundled at build time.
    Do not use `[skip ci]` / `[skip cd]` in this commit if the site is deployed automatically.
-8. Update the address tables in `README.md` and in this guide.
+8. Update the address tables in `README.md`, `README.es.md` and both versions of this guide.
 
 The new contracts start empty. Existing batches and voting processes stay readable at the old addresses, but the
 site will no longer show them. Before replacing AgroPay, check that `totalEnCustodia` is 0 on the old address so

@@ -1,5 +1,7 @@
 # Security
 
+**English** · [Español](SECURITY.es.md)
+
 > **These contracts are an academic exercise. They have not been professionally audited.** Public
 > deployment is authorized **only on the Ethereum Sepolia testnet** (test ETH, no real value), done
 > manually with Remix + MetaMask. **Never deploy to Ethereum Mainnet or use real funds.** Compiling and

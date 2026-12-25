@@ -1,5 +1,7 @@
 # Architecture
 
+**English** · [Español](ARCHITECTURE.es.md)
+
 ## 1. Overview
 
 Five independent Solidity contracts, each solving one business case of the exercise. They do not
@@ -57,7 +59,7 @@ web/                        public frontend (see §9)
   Dockerfile  nginx.conf    container image: build with Node, serve with nginx
 docs/                       this documentation
 reports/                    raw outputs of compile, tests, coverage, gas and npm audit
-hardhat.config.js  package.json  .gitignore  README.md
+hardhat.config.js  package.json  .gitignore  README.md  README.es.md
 ```
 
 Adaptation compared with the structure proposed in the exercise: `contracts/mocks/`, `scripts/demo.js`,
