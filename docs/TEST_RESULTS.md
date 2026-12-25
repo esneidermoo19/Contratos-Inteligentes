@@ -1,5 +1,7 @@
 # Test Results Report (Phase 4 – Validation)
 
+**English** · [Español](TEST_RESULTS.es.md)
+
 All results below were produced by commands actually executed on 2026-12-09 in this workspace; the test counts, coverage and gas were re-run on 2026-12-16 after the AgroPay/Votacion fixes. On 2026-12-25 compilation, tests, coverage, local deployment, demo, Remix check, Sepolia check and audit were run again, with the results below. The mutation checks (section 5) are from 2026-12-09, before those fixes.
 The raw, unedited outputs are kept in [`reports/`](../reports):
 

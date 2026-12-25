@@ -1,5 +1,7 @@
 # Functionality – each contract explained in simple language
 
+**English** · [Español](FUNCTIONALITY.es.md)
+
 Every contract is described with the same seven points:
 **problem · actors · data received · rules · functions · what happens when a rule is violated · what stays off-chain.**
 

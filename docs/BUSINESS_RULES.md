@@ -1,5 +1,7 @@
 # Business Rules
 
+**English** · [Español](BUSINESS_RULES.es.md)
+
 For each contract: the rules given by the exercise, where each one is enforced, and the decisions
 taken where the exercise was silent. All decisions marked **[D]** were proposed in Phase 1 and approved
 before implementation. Nothing else was invented: where the exercise gives no number (AgroPay

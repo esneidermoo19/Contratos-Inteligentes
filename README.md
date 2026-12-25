@@ -1,5 +1,7 @@
 # Contratos Inteligentes – five academic smart contracts
 
+**English** · [Español](README.es.md)
+
 Five independent Ethereum smart contracts written in Solidity, built and tested locally with Hardhat 3,
 deployed on the Ethereum Sepolia testnet and browsable at <https://contratos.ttr.lat>.
 
@@ -134,6 +136,8 @@ hardhat.config.js      Hardhat 3 configuration (local networks only)
 ```
 
 ## ◆ Documentation
+
+Every document is available in English (`NAME.md`) and Spanish (`NAME.es.md`), with the same content.
 
 | Document | Content |
 |---|---|
